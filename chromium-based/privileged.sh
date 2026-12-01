@@ -7,7 +7,7 @@ family_policy_name="noctalia-color.json"
 # destinations are accepted; callers cannot pass arbitrary filesystem paths.
 family_registry() {
     cat <<'BROWSERS'
-chromium /etc/chromium/policies/managed chromium ungoogled-chromium ungoogled-chromium-browser helium helium-browser
+chromium /etc/chromium/policies/managed chromium ungoogled-chromium ungoogled-chromium-browser helium helium-browser helium-browser-bin
 chromium-browser /etc/chromium-browser/policies/managed chromium-browser
 chrome /etc/opt/chrome/policies/managed google-chrome google-chrome-stable google-chrome-beta google-chrome-unstable
 chrome-for-testing /etc/opt/chrome_for_testing/policies/managed google-chrome-for-testing chrome-for-testing

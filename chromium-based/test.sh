@@ -47,7 +47,9 @@ command() {
 }
 
 [[ -z $(family_installed_ids) ]] || fail 'no browsers should produce no identifiers'
-installed='helium chromium ungoogled-chromium brave brave-origin google-chrome-beta google-chrome-stable'
+installed='helium-browser-bin'
+[[ $(family_installed_ids) == 'chromium' ]] || fail 'Terra Helium should use Chromium policies'
+installed='helium helium-browser-bin chromium ungoogled-chromium brave brave-origin google-chrome-beta google-chrome-stable'
 [[ $(family_installed_ids) == $'chromium\nchrome\nbrave' ]] || fail 'shared policy paths should be deduplicated'
 installed='chromium-browser chrome-for-testing brave-browser-nightly'
 [[ $(family_installed_ids) == $'chromium-browser\nchrome-for-testing\nbrave' ]] || fail 'alternate paths and channels should be detected'
@@ -61,7 +63,7 @@ fi
 # Root helper operations are exercised under mktemp, as the current user. The
 # test replaces only the directory ownership check and root directory creation.
 family_registry() {
-    printf 'chromium %s/chromium fake-chromium fake-helium\nbrave %s/brave fake-brave\n' "$scratch" "$scratch"
+    printf 'chromium %s/chromium fake-chromium helium-browser-bin\nbrave %s/brave fake-brave\n' "$scratch" "$scratch"
 }
 family_validate_directory() {
     local ancestor=$1
@@ -109,7 +111,7 @@ sudo() {
 [[ -z $(family_output) ]] || fail 'absent browsers should have no outputs'
 [[ ! -s $auth_log && ! -e $XDG_STATE_HOME ]] || fail 'absent browsers should not prompt or create files'
 
-installed='fake-chromium fake-helium'
+installed='helium-browser-bin'
 auth_result=126
 [[ -z $(family_output 2> "$scratch/warnings") ]] || fail 'cancelled setup should produce no outputs'
 [[ ! -e $scratch/chromium ]] || fail 'cancelled authentication must not create policy directories'
@@ -142,11 +144,11 @@ outputs=$(family_output 2> /dev/null)
 printf '{"HomepageLocation":"https://example.com"}\n' > "$scratch/chromium/other.json"
 
 # Shared policy paths must still refresh every installed browser/channel.
-installed='fake-chromium fake-helium fake-brave'
+installed='fake-chromium helium-browser-bin fake-brave'
 auth_before=$(<"$auth_log")
 refresh_failure='fake-chromium'
 family_refresh 2> "$scratch/refresh-warnings"
-[[ $(<"$refresh_log") == $'fake-chromium\nfake-helium\nfake-brave' ]] || fail 'a failed refresh must not prevent other launchers from refreshing'
+[[ $(<"$refresh_log") == $'fake-chromium\nhelium-browser-bin\nfake-brave' ]] || fail 'a failed refresh must not prevent other launchers from refreshing'
 grep -q 'Reload policies' "$scratch/refresh-warnings" || fail 'failed refresh should explain the fallback'
 [[ $(<"$auth_log") == "$auth_before" ]] || fail 'refresh must not request authentication'
 [[ $(<"$policy") == '{ "BrowserThemeColor": "#0b1824" }' ]] || fail 'refresh must preserve the rendered policy'
@@ -154,9 +156,9 @@ grep -q 'Reload policies' "$scratch/refresh-warnings" || fail 'failed refresh sh
 refresh_failure=''
 : > "$refresh_log"
 mv "$scratch/brave/$family_policy_name" "$scratch/held-policy"
-installed='fake-helium fake-brave'
+installed='helium-browser-bin fake-brave'
 family_refresh
-[[ $(<"$refresh_log") == 'fake-helium' ]] || fail 'refresh must skip absent launchers and unprepared policy paths'
+[[ $(<"$refresh_log") == 'helium-browser-bin' ]] || fail 'refresh must skip absent launchers and unprepared policy paths'
 mv "$scratch/held-policy" "$scratch/brave/$family_policy_name"
 : > "$refresh_log"
 installed=''

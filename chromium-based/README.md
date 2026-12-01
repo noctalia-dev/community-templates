@@ -46,11 +46,13 @@ Each selected directory receives a `noctalia-color.json` file:
 
 | Browser / launcher | Policy directory |
 | --- | --- |
-| Chromium, ungoogled Chromium, Helium (`chromium`, `ungoogled-chromium`, `ungoogled-chromium-browser`, `helium`, `helium-browser`) | `/etc/chromium/policies/managed` |
+| Chromium, ungoogled Chromium, Helium (`chromium`, `ungoogled-chromium`, `ungoogled-chromium-browser`, `helium`, `helium-browser`, `helium-browser-bin`) | `/etc/chromium/policies/managed` |
 | Chromium's `chromium-browser` launcher | `/etc/chromium-browser/policies/managed` |
 | Google Chrome, stable/beta/unstable launchers | `/etc/opt/chrome/policies/managed` |
 | Chrome for Testing (`google-chrome-for-testing`, `chrome-for-testing`) | `/etc/opt/chrome_for_testing/policies/managed` |
 | Brave, beta/nightly, Brave Origin | `/etc/brave/policies/managed` |
+
+Terra's `helium-browser-bin` package uses the `helium-browser-bin` launcher.
 
 Missing browsers are skipped. Browsers sharing a directory receive the same
 color. Reserve `noctalia-color.json` for this template; other policies belong in
