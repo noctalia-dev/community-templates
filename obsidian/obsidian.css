@@ -51,7 +51,7 @@
   /* Navigation */
   --nav-item-color:             {{colors.on_surface_variant.default.hex}};
   --nav-item-color-hover:       {{colors.on_surface.default.hex}};
-  --nav-item-color-active:      {{colors.on_primary.default.hex}};
+  --nav-item-color-active:      {{colors.primary.default.hex}};
   --nav-item-background-hover:  {{colors.surface_container_high.default.hex}};
   --nav-item-background-active: {{colors.primary.default.rgba | set_alpha 0.12}};
   --nav-collapse-icon-color:    {{colors.outline.default.hex}};
