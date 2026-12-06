@@ -1,129 +1,128 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-{
-  COLOR_FILE="$(dirname "$0")/colors-final"
-  [[ -f "$COLOR_FILE" ]] || exit 0
+HERE="$(cd "$(dirname "$0")" && pwd)"
+COLOR_FILE="$HERE/colors-final"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+NAME=noctalia
+SIZES=(22x22 24x24 32x32 48x48 64x64)
+BASE=blue BASE_FRONT=5294e2 BASE_BACK=4877b1 BASE_GLYPH=1d344f
+STAMP_VERSION=4
 
-  # 1. Read the file instantly into RAM
-  mapfile -t lines < "$COLOR_FILE"
+msg() { printf 'papirus-icons: %s\n' "$*" >&2; }
 
-  # 2. Extract and clean the target color
-  TARGET="${lines[0]//[# ]/}"
-  [[ ${#TARGET} -ge 6 ]] || exit 0
-  TARGET=${TARGET:0:6}
+[[ -f "$COLOR_FILE" ]] || exit 0
+mapfile -t lines <"$COLOR_FILE"
+((${#lines[@]} >= 2)) || exit 0
 
-  TR=$((16#${TARGET:0:2}))
-  TG=$((16#${TARGET:2:2}))
-  TB=$((16#${TARGET:4:2}))
+FRONT="${lines[0]//[# ]/}"
+GLYPH="${lines[1]//[# ]/}"
+for c in "$FRONT" "$GLYPH"; do
+  [[ "$c" =~ ^[0-9a-fA-F]{6}$ ]] || exit 0
+done
+FRONT="${FRONT,,}" GLYPH="${GLYPH,,}"
 
-  # 3. Extract the mapping array
-  MAPPING="${lines[${#lines[@]}-1]}"
+# Papirus' own back shade: front x 0.85
+BACK=$(printf '%02x%02x%02x' \
+  $(((0x${FRONT:0:2} * 85 + 50) / 100)) \
+  $(((0x${FRONT:2:2} * 85 + 50) / 100)) \
+  $(((0x${FRONT:4:2} * 85 + 50) / 100)))
 
-  # 3b. Derive dark/light from the surface (background) color's luminance, and point GTK's icon theme at the matching Papirus variant.
-  SURFACE="${lines[1]//[# ]/}"
-  if [[ ${#SURFACE} -ge 6 ]]; then
-    SURFACE=${SURFACE:0:6}
-    SR=$((16#${SURFACE:0:2})); SG=$((16#${SURFACE:2:2})); SB=$((16#${SURFACE:4:2}))
-    LUMA=$(( (SR*299 + SG*587 + SB*114) / 1000 ))
-    ICON_VARIANT="Papirus-Dark"; (( LUMA >= 128 )) && ICON_VARIANT="Papirus-Light"
-    command -v gsettings >/dev/null 2>&1 && \
-      gsettings set org.gnome.desktop.interface icon-theme "$ICON_VARIANT" 2>/dev/null || true
-  fi
-
-  # 4. Math calculation (HSV-based)
-  closest=$(
-    awk -v r="$TR" -v g="$TG" -v b="$TB" -v m="$MAPPING" '
-    function rgb2hsv(r,g,b, mx,mn,d,h,s,v,t) {
-      r/=255; g/=255; b/=255
-      mx = (r>g)?(r>b?r:b):(g>b?g:b)
-      mn = (r<g)?(r<b?r:b):(g<b?g:b)
-      v = mx
-      d = mx - mn
-      if (d == 0) { s = 0; h = 0 }
-      else {
-        s = d / mx
-        if (mx == r) {
-          t = (g - b) / d
-          if (t < 0) t += 6
-          h = 60 * t
-        } else if (mx == g) {
-          h = 60 * (((b - r) / d) + 2)
-        } else {
-          h = 60 * (((r - g) / d) + 4)
-        }
-      }
-      return h SUBSEP s SUBSEP v
-    }
-    BEGIN {
-      # weights: hue dominates, saturation moderate, value (brightness) least
-      WH = 10
-      WS = 1
-      WV = 0.3
-
-      split(rgb2hsv(r,g,b), tgt, SUBSEP)
-      th = tgt[1]; ts = tgt[2]; tv = tgt[3]
-
-      n = split(m, arr)
-      for (i = 1; i <= n; i++) {
-        split(arr[i], p, ":")
-        cr = strtonum("0x" substr(p[2],1,2))
-        cg = strtonum("0x" substr(p[2],3,2))
-        cb = strtonum("0x" substr(p[2],5,2))
-
-        split(rgb2hsv(cr,cg,cb), c, SUBSEP)
-        ch = c[1]; cs = c[2]; cv = c[3]
-
-        dh = th - ch
-        if (dh < 0) dh = -dh
-        if (dh > 180) dh = 360 - dh
-        dh /= 180
-
-        ds = ts - cs
-        dv = tv - cv
-
-        # scale hue term by saturation product so greys/low-sat colors
-        # do not get distorted by an undefined/meaningless hue
-        d = WH * (ts*cs) * dh*dh + WS * ds*ds + WV * dv*dv
-
-        if (min == "" || d < min) {
-          min = d
-          name = p[1]
-        }
-      }
-      print name
-    }
-  ')
-
-  # 5/6. Recolor every installed Papirus variant, not just the base one so Papirus-Dark and Papirus-Light stay in sync too
-  [[ -n "$closest" ]] || { echo "Error: no matching folder color found" 1>&2; exit 0; }
-
-  # Locate the system Papirus install via XDG_DATA_DIRS (covers NixOS, Guix
-  # and custom prefixes), falling back to the classic FHS locations.
-  dirs=()
-  IFS=: read -ra dirs <<< "${XDG_DATA_DIRS:-}"
-  dirs+=(/usr/local/share /usr/share)
-
-  for variant in Papirus Papirus-Dark Papirus-Light; do
-    src=""
-    for dir in "${dirs[@]}"; do
-      if [[ -n "$dir" && -d "$dir/icons/$variant" ]]; then
-        # Resolve symlinks so we copy the real theme, not a link into a
-        # read-only store (e.g. /run/current-system/sw on NixOS).
-        src="$(readlink -f "$dir/icons/$variant")"
-        break
-      fi
-    done
-    [[ -n "$src" ]] || continue
-
-    dest="$HOME/.local/share/icons/$variant"
-    if [[ ! -d "$dest" ]]; then
-      mkdir -p "$HOME/.local/share/icons"
-      cp -r "$src" "$dest"
-      # Files copied from a read-only store keep their read-only mode.
-      chmod -R u+w "$dest"
-    fi
-    "$(dirname "$0")/papirus-folders" -t "$variant" -C "$closest" \
-      || echo "Error: papirus-folders failed for $variant" 1>&2
+find_dir() {
+  local variant="$1" d
+  shift
+  for d; do
+    [[ -n "$d" && -f "$d/icons/$variant/index.theme" ]] && { printf '%s' "$d/icons/$variant"; return 0; }
   done
+  return 1
 }
+
+IFS=: read -ra SYS_DIRS <<<"${XDG_DATA_DIRS:-}"
+SYS_DIRS+=(/usr/local/share /usr/share)
+
+variants=()
+for variant in Papirus Papirus-Dark Papirus-Light; do
+  dest="$DATA_HOME/icons/$variant"
+  if [[ ! -f "$dest/index.theme" ]]; then
+    src="$(find_dir "$variant" "${SYS_DIRS[@]}")" || continue
+    src="$(readlink -f "$src")" # NixOS: copy the store path, not the link
+    mkdir -p "$DATA_HOME/icons"
+    cp -r "$src" "$dest"
+    chmod -R u+w "$dest"
+  fi
+  variants+=("$variant")
+done
+
+if ((${#variants[@]} == 0)); then
+  msg "Papirus icon theme is not installed"
+  exit 1
+fi
+
+luma=$(((0x${GLYPH:0:2} * 299 + 0x${GLYPH:2:2} * 587 + 0x${GLYPH:4:2} * 114) / 1000))
+want=Papirus-Dark
+((luma >= 128)) && want=Papirus-Light
+if command -v gsettings >/dev/null 2>&1 && [[ " ${variants[*]} " == *" $want "* ]]; then
+  gsettings set org.gnome.desktop.interface icon-theme "$want" 2>/dev/null || true
+fi
+
+# Papirus-Dark and Papirus-Light link their folder icons to Papirus
+THEME="$DATA_HOME/icons/Papirus"
+if [[ ! -f "$THEME/48x48/places/folder-$BASE.svg" ]]; then
+  msg "folder-$BASE.svg not found in $THEME"
+  exit 1
+fi
+
+stamp="$THEME/.noctalia-folders"
+want_stamp="$STAMP_VERSION $FRONT $BACK $GLYPH"
+current="$(readlink "$THEME/48x48/places/folder.svg" 2>/dev/null || true)"
+
+if [[ "$(cat "$stamp" 2>/dev/null || true)" == "$want_stamp" &&
+  -f "$THEME/48x48/places/folder-$NAME-documents.svg" &&
+  "$current" == "folder-$NAME.svg" ]]; then
+  exit 0
+fi
+
+files=()
+for size in "${SIZES[@]}"; do
+  for f in "$THEME/$size/places/"{folder,user}-"$BASE"{,-*}.svg; do
+    [[ -f "$f" && ! -L "$f" ]] && files+=("$f")
+  done
+done
+
+awk -v base="$BASE" -v name="$NAME" \
+  -v bf="#$BASE_FRONT" -v bb="#$BASE_BACK" -v bg="#$BASE_GLYPH" \
+  -v nf="#$FRONT" -v nb="#$BACK" -v ng="#$GLYPH" '
+  FNR == 1 {
+    if (out != "") close(out)
+    dir = FILENAME; sub(/[^\/]*$/, "", dir)
+    file = substr(FILENAME, length(dir) + 1)
+    sub("-" base, "-" name, file)
+    out = dir file
+  }
+  {
+    gsub(bf, "\001F"); gsub(toupper(bf), "\001F")
+    gsub(bb, "\001B"); gsub(toupper(bb), "\001B")
+    gsub(bg, "\001G"); gsub(toupper(bg), "\001G")
+    gsub(/\001F/, nf); gsub(/\001B/, nb); gsub(/\001G/, ng)
+    print > out
+  }' "${files[@]}"
+
+printf '%s\n' "$want_stamp" >|"$stamp"
+
+# Outside USER_HOME, papirus-folders assumes a system install and wants root
+user_home="$HOME"
+[[ "$THEME" == "$HOME"/* ]] || user_home="$DATA_HOME"
+
+USER_HOME="$user_home" DISABLE_UPDATE_ICON_CACHE=1 "$HERE/papirus-folders" -o -t "$THEME" -C "$NAME" >/dev/null || {
+  msg "papirus-folders failed"
+  exit 1
+}
+
+rm -f "$HOME/.cache/icon-cache.kcache" "/var/tmp/kdecache-$(id -nu)/icon-cache.kcache"
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  for variant in "${variants[@]}"; do
+    gtk-update-icon-cache -qf "$DATA_HOME/icons/$variant" 2>/dev/null || true
+  done
+fi
+
+exit 0
