@@ -15,9 +15,20 @@ set -l fzf_theme_opts "\
 --color=border:{{colors.terminal_selection_bg.default.hex}}
 --color=label:{{colors.on_surface.default.hex}}"
 
-if set -q FZF_DEFAULT_OPTS[1]; and test -n "$FZF_DEFAULT_OPTS"
-    set -Ux FZF_DEFAULT_OPTS "$FZF_DEFAULT_OPTS
-$fzf_theme_opts"
+# Drop previous --color=* options, keep other user options, then
+# append the current palette. This keeps FZF_DEFAULT_OPTS bounded when the
+# file is sourced again or inherited from a long-lived shell.
+set -l nl '
+'
+set -l fzf_base
+if set -q FZF_DEFAULT_OPTS[1]
+    set -l current (string join $nl -- $FZF_DEFAULT_OPTS | string collect -N)
+    set fzf_base (string split $nl -- $current | string match -v -- '--color=*' | string match -v -r -- '^$')
+end
+
+if test (count $fzf_base) -gt 0
+    set -l base (string join $nl -- $fzf_base | string collect -N)
+    set -gx FZF_DEFAULT_OPTS "$base$nl$fzf_theme_opts"
 else
-    set -Ux FZF_DEFAULT_OPTS "$fzf_theme_opts"
+    set -gx FZF_DEFAULT_OPTS "$fzf_theme_opts"
 end
