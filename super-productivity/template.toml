@@ -1,0 +1,7 @@
+[catalog.super-productivity]
+name = "Super Productivity"
+category = "misc"
+
+[templates.superproductivity]
+input_path = "styles.css"
+output_path = "$XDG_CONFIG_HOME/superProductivity/styles.css"
