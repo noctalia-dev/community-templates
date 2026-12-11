@@ -16,7 +16,7 @@ base palette tokens directly rather than semantic ones.
 
 - Element Desktop, installed natively (`~/.config/Element`), as Element Nightly (`~/.config/Element-Nightly`) or
   as the `im.riot.Riot` Flatpak. The template does nothing for the Element web app.
-- `jq`, used by the hooks to edit `config.json`.
+- `jq` and GNU coreutils, used by the hooks to edit `config.json`.
 
 ## Setup
 
@@ -31,11 +31,17 @@ while running, and the template does not restart it for you.
 
 - The theme is rendered to `$XDG_CACHE_HOME/noctalia/element/noctalia.json`.
 - `apply.sh` adds that theme to `setting_defaults.custom_themes` in `config.json` in every Element config directory
-  listed above that exists, replacing an earlier entry named `Noctalia`. Other keys and other custom themes are left
-  alone. If a config directory has no `config.json`, one is created.
-- `undo.sh` (run when the template is disabled) removes the `Noctalia` entry, removes `custom_themes` and
-  `setting_defaults` if they end up empty, deletes `config.json` if nothing else remains in it, and removes the
-  rendered theme.
+  listed above that exists, and tags the entry with `"noctalia_template": "element"` (Element ignores the extra key).
+  On later runs it replaces only the tagged entry. Other keys and other custom themes are left alone.
+- If `config.json` already has a custom theme named `Noctalia` without that tag, `apply.sh` leaves that file unchanged
+  and exits with a warning. Rename or remove your own theme to use this template.
+- If a config directory has no `config.json`, `apply.sh` creates one and records its path in
+  `$XDG_STATE_HOME/noctalia/element/created-configs`.
+- `config.json` is rewritten atomically (temporary file in the same directory, then rename), keeping its permissions
+  and following a symlinked `config.json`. It is re-serialized by `jq` with 4-space indentation.
+- `undo.sh` (run when the template is disabled) removes only the tagged entry, removes `custom_themes` and
+  `setting_defaults` if that leaves them empty, deletes `config.json` only if `apply.sh` created it and nothing else
+  remains in it, and removes the rendered theme. Files without the tagged entry are not touched.
 
 ## Caveats
 
