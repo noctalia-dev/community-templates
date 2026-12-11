@@ -4,7 +4,17 @@ Themes the interface of [calibre](https://calibre-ebook.com/), the e-book manage
 book list, buttons, tooltips, selected items and links. Both of calibre's palettes, dark and light, are set, and
 calibre's color mode follows Noctalia's.
 
-Tested with calibre 9.17.0. Needs calibre 7.5 or newer and `jq`. Works with the native build and the Flatpak build
+![calibre, dark](screenshot.jpg)
+
+![calibre, light](light-screenshot.jpg)
+
+The same, with the Rosé Pine scheme:
+
+![calibre, dark, Rosé Pine](screenshot-rose-pine.jpg)
+
+![calibre, light, Rosé Pine](light-screenshot-rose-pine.jpg)
+
+Tested with calibre 9.17.0, native build. Needs calibre 7.5 or newer and `jq`. Also supports the Flatpak build
 (`com.calibre_ebook.calibre`).
 
 ## Setup
@@ -56,16 +66,16 @@ Colors used:
 
 calibre reads its colors only at startup, so restart calibre after a theme change.
 
-While calibre runs, it keeps its own copy of `gui.json` in memory and writes it back when it quits, which would undo
-the change. So the hook does not touch `gui.json` while calibre is open, and shows a warning in Settings instead. Quit
-calibre, then apply the theme again: change the theme, or run `noctalia msg templates-apply`.
+The hook also writes `gui.json` while calibre is open. But calibre keeps its own copy of these settings in memory and
+writes it back when it quits, which can put the previous palette back. If that happens, apply the theme again with
+calibre closed: change the theme, or run `noctalia msg templates-apply`.
 
 ## Disabling
 
 Disabling the template removes the `noctalia` palettes, switches calibre back to its built-in palettes, and sets the
 color mode to calibre's default, *System default*. If you had chosen *Light* or *Dark* before, pick it again under
-*Adjust colors*. If calibre is open at that moment, the change waits until it is closed; Noctalia retries it on the next
-theme change.
+*Adjust colors*. Quit calibre before disabling the template, for the same reason as above: when it quits, calibre can
+write the `noctalia` palette back. If it does, pick another palette under *Adjust colors*.
 
 ## Limitations
 
