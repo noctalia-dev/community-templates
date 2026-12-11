@@ -1,0 +1,19 @@
+[catalog.calibre]
+name = "calibre"
+category = "misc"
+
+# calibre keeps its palettes inside gui.json, so the palette is rendered to the
+# cache and apply.sh merges it in.
+[templates.calibre]
+input_path = "palette.json"
+output_path = "$XDG_CACHE_HOME/noctalia/calibre/native.json"
+post_hook = "bash '{{ config_dir }}/apply.sh' native"
+undo_hook = "bash '{{ config_dir }}/apply.sh' native undo"
+requires_path = "$XDG_CONFIG_HOME/calibre"
+
+[templates.calibre-flatpak]
+input_path = "palette.json"
+output_path = "$XDG_CACHE_HOME/noctalia/calibre/flatpak.json"
+post_hook = "bash '{{ config_dir }}/apply.sh' flatpak"
+undo_hook = "bash '{{ config_dir }}/apply.sh' flatpak undo"
+requires_path = "~/.var/app/com.calibre_ebook.calibre/config/calibre"
