@@ -4,15 +4,15 @@ Themes the interface of [calibre](https://calibre-ebook.com/), the e-book manage
 book list, buttons, tooltips, selected items and links. Both of calibre's palettes, dark and light, are set, and
 calibre's color mode follows Noctalia's.
 
-![calibre, dark](screenshot.jpg)
+![calibre, dark](screenshots/dark.jpg)
 
-![calibre, light](light-screenshot.jpg)
+![calibre, light](screenshots/light.jpg)
 
 The same, with the Rosé Pine scheme:
 
-![calibre, dark, Rosé Pine](screenshot-rose-pine.jpg)
+![calibre, dark, Rosé Pine](screenshots/dark-rose-pine.jpg)
 
-![calibre, light, Rosé Pine](light-screenshot-rose-pine.jpg)
+![calibre, light, Rosé Pine](screenshots/light-rose-pine.jpg)
 
 Tested with calibre 9.17.0, native build. Needs calibre 7.5 or newer and `jq`. Also supports the Flatpak build
 (`com.calibre_ebook.calibre`).
