@@ -13,6 +13,8 @@ Note: If anyone finds a way to enforce the exact matugen colors without the appe
 
 The overlay holds only the `places/` icon dirs (about 45 MB instead of a ~390 MB full copy). Its `index.theme` links to the system theme, and every other icon is looked up in the system install. Papirus updates from your package manager therefore keep applying. The overlay is rebuilt on every theme change, so folder icons added by an update show up too.
 
-Earlier versions of this template made a full copy of each Papirus variant in `~/.local/share/icons`. That copy was never refreshed, so it hid every later Papirus update. The hook replaces those copies with the overlay on its next run.
+The hook only replaces overlays it built itself, which it marks with a `.noctalia-papirus-icons` file. Anything else at those paths, such as a Papirus you installed or customized by hand, is moved to `~/.local/state/noctalia/papirus-icons-backup/` (named after the variant and the time), never deleted. To restore one, disable the template and move it back.
+
+Earlier versions of this template made a full copy of each Papirus variant in `~/.local/share/icons`. That copy was never refreshed, so it hid every later Papirus update. Those copies carry no marker, so the first run of this version moves them to the backup folder too. They are about 390 MB each: once the overlay works for you, you can delete the backup folder.
 
 To go back to stock Papirus, disable the template and delete `~/.local/share/icons/Papirus{,-Dark,-Light}`.

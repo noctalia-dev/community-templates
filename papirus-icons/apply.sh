@@ -109,9 +109,14 @@ set -euo pipefail
   # holding only them: index.theme links back to the system theme, and icon
   # lookups fall through to the system install for everything else, so
   # package updates and fixes keep applying. It is rebuilt on every run, so
-  # folder icons added by an update show up too, and it replaces the full
-  # copies earlier versions of this template made.
+  # folder icons added by an update show up too.
+  #
+  # Only an overlay carrying $marker is ours to replace. Anything else at that
+  # path (a manual install, a customized theme, or a full copy made by an
+  # earlier version of this template) is moved to $backups, never deleted.
   icons="$HOME/.local/share/icons"
+  marker=".noctalia-papirus-icons"
+  backups="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/papirus-icons-backup"
   tmp=""
   trap '[[ -z "$tmp" ]] || rm -rf "$tmp"' EXIT
   variants=()
@@ -149,12 +154,25 @@ set -euo pipefail
     # mktemp -d makes the dir 0700, and files copied from a read-only store
     # (e.g. /nix/store) keep their read-only mode.
     chmod -R u+w,go+rX "$tmp"
+    printf '%s\n' "Folder-color overlay managed by the Noctalia papirus-icons template." \
+      "It is rebuilt on every theme change: local edits here are lost." > "$tmp/$marker"
 
-    rm -rf "$icons/.$variant.old"
-    [[ ! -e "$icons/$variant" ]] || mv "$icons/$variant" "$icons/.$variant.old"
-    mv "$tmp" "$icons/$variant"
+    dest="$icons/$variant"
+    if [[ -e "$dest" || -L "$dest" ]] && [[ -L "$dest" || ! -f "$dest/$marker" ]]; then
+      mkdir -p "$backups"
+      backup="$backups/$variant.$(date +%Y%m%d-%H%M%S)"
+      n=0
+      while [[ -e "$backup" || -L "$backup" ]]; do backup="${backup%.~*}.~$((++n))"; done
+      mv "$dest" "$backup"
+      echo "papirus-icons: moved $dest, which this template did not create, to $backup" 1>&2
+    fi
+    # What is left at $dest is an overlay of ours: swap it for the new one.
+    old="$icons/.$variant.noctalia-old"
+    rm -rf "$old"
+    [[ ! -e "$dest" ]] || mv "$dest" "$old"
+    mv "$tmp" "$dest"
     tmp=""
-    rm -rf "$icons/.$variant.old"
+    rm -rf "$old"
     variants+=("$variant")
   done
 
