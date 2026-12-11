@@ -36,13 +36,15 @@ template renders the palette to Noctalia's cache, and `apply.sh` merges it into 
 
 Nothing else in `gui.json` changes, and the file is only rewritten when the result differs.
 
-| Build   | Rendered palette                         | calibre settings                                               |
-| ------- | ---------------------------------------- | -------------------------------------------------------------- |
-| native  | `~/.cache/noctalia/calibre/native.json`  | `~/.config/calibre/gui.json`                                   |
-| Flatpak | `~/.cache/noctalia/calibre/flatpak.json` | `~/.var/app/com.calibre_ebook.calibre/config/calibre/gui.json` |
+The palette is rendered to `~/.cache/noctalia/calibre/palette.json`. The hook updates each of these settings files that
+exists, so the native build, the Flatpak build or both are themed:
 
-Each entry is skipped when its build of calibre is not installed. The Flatpak settings folder is ordinary storage on the
-host, and the hook writes it from outside the sandbox, so no `flatpak override` is needed.
+- native: `~/.config/calibre/gui.json`
+- Flatpak: `~/.var/app/com.calibre_ebook.calibre/config/calibre/gui.json`
+
+If neither exists, the hook fails and Noctalia's Settings shows a warning asking you to launch calibre once. The Flatpak
+settings folder is ordinary storage on the host, and the hook writes it from outside the sandbox, so no
+`flatpak override` is needed.
 
 Colors used:
 
