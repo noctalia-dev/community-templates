@@ -104,25 +104,79 @@ set -euo pipefail
   IFS=: read -ra dirs <<< "${XDG_DATA_DIRS:-}"
   dirs+=(/usr/local/share /usr/share)
 
+  # papirus-folders recolors by relinking icons in */places, so it needs a
+  # writable copy of those dirs. Build a thin overlay in ~/.local/share/icons
+  # holding only them: index.theme links back to the system theme, and icon
+  # lookups fall through to the system install for everything else, so
+  # package updates and fixes keep applying. It is rebuilt on every run, so
+  # folder icons added by an update show up too.
+  #
+  # Only an overlay carrying $marker is ours to replace. Anything else at that
+  # path (a manual install, a customized theme, or a full copy made by an
+  # earlier version of this template) is moved to $backups, never deleted.
+  icons="$HOME/.local/share/icons"
+  marker=".noctalia-papirus-icons"
+  backups="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/papirus-icons-backup"
+  tmp=""
+  trap '[[ -z "$tmp" ]] || rm -rf "$tmp"' EXIT
+  variants=()
+
   for variant in Papirus Papirus-Dark Papirus-Light; do
     src=""
     for dir in "${dirs[@]}"; do
-      if [[ -n "$dir" && -d "$dir/icons/$variant" ]]; then
-        # Resolve symlinks so we copy the real theme, not a link into a
-        # read-only store (e.g. /run/current-system/sw on NixOS).
-        src="$(readlink -f "$dir/icons/$variant")"
+      if [[ -n "$dir" && -f "$dir/icons/$variant/index.theme" ]]; then
+        src="$dir/icons/$variant"
         break
       fi
     done
     [[ -n "$src" ]] || continue
 
-    dest="$HOME/.local/share/icons/$variant"
-    if [[ ! -d "$dest" ]]; then
-      mkdir -p "$HOME/.local/share/icons"
-      cp -r "$src" "$dest"
-      # Files copied from a read-only store keep their read-only mode.
-      chmod -R u+w "$dest"
+    mkdir -p "$icons"
+    tmp="$(mktemp -d "$icons/.$variant.XXXXXX")"
+    ln -s "$src/index.theme" "$tmp/index.theme"
+    for entry in "$src"/*/; do
+      entry="${entry%/}"
+      name="${entry##*/}"
+      if [[ -L "$entry" && "$(readlink "$entry")" != /* ]]; then
+        # Relative links, i.e. size aliases (16x16@2x -> 16x16) and variant
+        # links (Papirus-Dark/48x48 -> ../Papirus/48x48), resolve inside the
+        # overlay. Absolute ones (into /nix/store) are copied like dirs.
+        cp -P "$entry" "$tmp/$name"
+      elif [[ -d "$entry/places" ]]; then
+        mkdir "$tmp/$name"
+        if [[ -L "$entry/places" && "$(readlink "$entry/places")" != /* ]]; then
+          cp -P "$entry/places" "$tmp/$name/places"
+        else
+          cp -a "$(readlink -f "$entry/places")" "$tmp/$name/places"
+        fi
+      fi
+    done
+    # mktemp -d makes the dir 0700, and files copied from a read-only store
+    # (e.g. /nix/store) keep their read-only mode.
+    chmod -R u+w,go+rX "$tmp"
+    printf '%s\n' "Folder-color overlay managed by the Noctalia papirus-icons template." \
+      "It is rebuilt on every theme change: local edits here are lost." > "$tmp/$marker"
+
+    dest="$icons/$variant"
+    if [[ -e "$dest" || -L "$dest" ]] && [[ -L "$dest" || ! -f "$dest/$marker" ]]; then
+      mkdir -p "$backups"
+      backup="$backups/$variant.$(date +%Y%m%d-%H%M%S)"
+      n=0
+      while [[ -e "$backup" || -L "$backup" ]]; do backup="${backup%.~*}.~$((++n))"; done
+      mv "$dest" "$backup"
+      echo "papirus-icons: moved $dest, which this template did not create, to $backup" 1>&2
     fi
+    # What is left at $dest is an overlay of ours: swap it for the new one.
+    old="$icons/.$variant.noctalia-old"
+    rm -rf "$old"
+    [[ ! -e "$dest" ]] || mv "$dest" "$old"
+    mv "$tmp" "$dest"
+    tmp=""
+    rm -rf "$old"
+    variants+=("$variant")
+  done
+
+  for variant in "${variants[@]}"; do
     "$(dirname "$0")/papirus-folders" -t "$variant" -C "$closest" \
       || echo "Error: papirus-folders failed for $variant" 1>&2
   done
