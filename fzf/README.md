@@ -21,4 +21,4 @@ source "$HOME/.config/fzf/themes/noctalia.fish"
 
 Adjust the paths if you use a custom config directory. There is no hook to edit your shell startup files or reload an existing shell; source the file yourself to apply newly generated colors.
 
-Both snippets replace previous `--color=*` options while keeping other user options, so re-sourcing is idempotent and `FZF_DEFAULT_OPTS` stays bounded. The Fish snippet uses a global exported variable rather than a universal one; it applies to the current shell and is re-applied whenever the file is sourced.
+Both snippets split `FZF_DEFAULT_OPTS` with shell-word rules, drop previous `--color` options (`--color=*` and `--color <spec>`), and keep every other option, so re-sourcing is idempotent and `FZF_DEFAULT_OPTS` stays bounded. Quoted values and `#` comments are preserved verbatim; for example, `--preview 'bat --color=always {}'` is not mistaken for a color option. The Fish snippet uses a global exported variable rather than a universal one; it applies to the current shell and is re-applied whenever the file is sourced.
