@@ -1,6 +1,6 @@
 # beer
 
-Generate a terminal theme for beer, including tabs, and bright colors.
+Generates a terminal theme for [beer](https://git.notashelf.dev/notashelf/beer).
 
 The generated theme is written to `$XDG_CONFIG_HOME/beer/beer.d/noctalia.toml`.
 
