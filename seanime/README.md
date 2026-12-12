@@ -42,9 +42,11 @@ A flat list of `--nt-*` custom properties holding Noctalia's Material roles:
 --nt-on-surface-variant: #797593;
 ```
 
-`--nt-mode` carries the resolved theme mode (`light` or `dark`) so the plugin keeps Seanime's
-colour scheme in step. The file is regenerated on every theme change; it is safe to read, diff or
-delete; the plugin goes inert until it comes back.
+`--nt-mode` carries the resolved theme mode (`light` or `dark`) for consumers that need it. The
+plugin does not switch Seanime's colour scheme: the app ships one dark theme and its provider pins
+the class, so the palette is applied through the `:root` variables alone. The file is regenerated
+on every theme change; it is safe to read, diff or delete; the plugin goes inert until it comes
+back.
 
 ## How changes take effect
 
