@@ -117,8 +117,8 @@ set -euo pipefail
   icons="$HOME/.local/share/icons"
   marker=".noctalia-papirus-icons"
   backups="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/papirus-icons-backup"
-  tmp=""
-  trap '[[ -z "$tmp" ]] || rm -rf "$tmp"' EXIT
+  tmp="" old=""
+  trap 'rm -rf ${tmp:+"$tmp"} ${old:+"$old"}' EXIT
   variants=()
 
   for variant in Papirus Papirus-Dark Papirus-Light; do
@@ -167,17 +167,29 @@ set -euo pipefail
       echo "papirus-icons: moved $dest, which this template did not create, to $backup" 1>&2
     fi
     # What is left at $dest is an overlay of ours: swap it for the new one.
-    old="$icons/.$variant.noctalia-old"
-    rm -rf "$old"
-    [[ ! -e "$dest" ]] || mv "$dest" "$old"
+    # The old one is staged in a fresh mktemp dir, so nothing is ever
+    # deleted from a path that existed before this run.
+    if [[ -e "$dest" ]]; then
+      old="$(mktemp -d "$icons/.$variant.old.XXXXXX")"
+      mv "$dest" "$old/"
+    fi
     mv "$tmp" "$dest"
     tmp=""
-    rm -rf "$old"
+    [[ -z "$old" ]] || rm -rf "$old"
+    old=""
     variants+=("$variant")
   done
 
+  # Pass papirus-folders the overlay's path, not the theme name: by name it
+  # searches ~/.icons first and could recolor a theme there instead. It only
+  # falls back to sudo when the theme's folder.svg is not writable, so check
+  # that first and never let it get there.
   for variant in "${variants[@]}"; do
-    "$(dirname "$0")/papirus-folders" -t "$variant" -C "$closest" \
+    if [[ ! -w "$icons/$variant/48x48/places/folder.svg" ]]; then
+      echo "Error: $icons/$variant is not writable, skipping it" 1>&2
+      continue
+    fi
+    "$(dirname "$0")/papirus-folders" -t "$icons/$variant" -C "$closest" \
       || echo "Error: papirus-folders failed for $variant" 1>&2
   done
 }
