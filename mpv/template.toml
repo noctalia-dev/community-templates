@@ -1,0 +1,7 @@
+[catalog.mpv]
+name = "mpv (uosc)"
+category = "misc"
+
+[templates.uosc]
+input_path = "uosc.conf"
+output_path = "$XDG_CONFIG_HOME/mpv/script-opts/uosc.conf"
