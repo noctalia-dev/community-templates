@@ -8,4 +8,3 @@ output_path = [
   "$XDG_CONFIG_HOME/cressida/themes/noctalia.toml",
   "~/.var/app/dev.lysec.Cressida/config/cressida/themes/noctalia.toml",
 ]
-requires_path = true
