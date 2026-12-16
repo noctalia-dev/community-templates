@@ -4,6 +4,14 @@ Generates a **Noctalia** environment theme for [T3 Code](https://github.com/ping
 
 Tested with T3 Code 0.1.16 and Noctalia 5.8.0 on Linux.
 
+## Screenshots
+
+Both screenshots use Noctalia's built-in **Noctalia** color palette:
+
+![T3 Code with the Noctalia dark palette](screenshot-dark.png)
+
+![T3 Code with the Noctalia light palette](screenshot-light.png)
+
 ## Setup
 
 1. Enable **T3 Code** under **Noctalia Settings → Templates**.
