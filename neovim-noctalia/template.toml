@@ -1,0 +1,8 @@
+[catalog.neovim-noctalia]
+name = "neovim-noctalia"
+category = "editor"
+
+[templates.neovim-noctalia]
+input_path = "palette.lua"
+output_path = "$XDG_STATE_HOME/nvim/noctalia/palette.lua"
+post_hook = "pkill -SIGUSR1 -x nvim || true"
