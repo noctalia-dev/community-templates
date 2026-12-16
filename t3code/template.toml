@@ -1,0 +1,7 @@
+[catalog.t3code]
+name = "T3 Code"
+category = "ai"
+
+[templates.t3code]
+input_path = "noctalia.json"
+output_path = "~/.t3/userdata/themes/noctalia.json"
