@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+
+# Native messaging host for the Noctalia Web App Theme extension.
+#
+# Noctalia's template engine renders the active palette to
+#   $XDG_CACHE_HOME/noctalia/webapp-theme/theme.json
+# in the exact shape the extension expects. This host simply streams that file
+# to the browser as a length-prefixed native message.
+#
+# Like the Omarchy host it replaces, it is PUSH-ONLY: it never parses inbound
+# messages. It emits once on connect, then again whenever the Noctalia template
+# post_hook (apply.sh notify) sends it SIGUSR1. Hosts are children of the
+# browser, so there can be one per browser/profile; each writes a pidfile under
+# $XDG_RUNTIME_DIR/noctalia-webapp-theme.
+
+set -uo pipefail
+
+STATE="${XDG_CACHE_HOME:-$HOME/.cache}/noctalia/webapp-theme/theme.json"
+RUNDIR="${XDG_RUNTIME_DIR:-/tmp}/noctalia-webapp-theme"
+PIDFILE="$RUNDIR/$$.pid"
+WATCHDOG_PID=""
+
+cleanup() {
+  rm -f "$PIDFILE"
+  [[ -n $WATCHDOG_PID ]] && kill "$WATCHDOG_PID" 2>/dev/null
+  return 0
+}
+
+# Chromium expects each message prefixed with its byte length as a
+# little-endian uint32.
+emit() {
+  local json="$1" len
+  len=$(LC_ALL=C printf '%s' "$json" | wc -c)
+  printf '%b%s' \
+    "\\x$(printf '%02x' $((len & 0xff)))\\x$(printf '%02x' $((len >> 8 & 0xff)))\\x$(printf '%02x' $((len >> 16 & 0xff)))\\x$(printf '%02x' $((len >> 24 & 0xff)))" \
+    "$json" || exit 0 # stdout closed: the browser is gone
+}
+
+emit_theme() {
+  local json
+  [[ -r $STATE ]] || return 0
+  json=$(<"$STATE") || return 0
+  # Ignore a half-written render, and don't send invalid JSON if the template
+  # file was copied unrendered (still contains {{...}} placeholders).
+  [[ $json == \{*\} ]] || return 0
+  [[ $json != *'{{'* ]] || return 0
+  emit "$json"
+}
+
+main() {
+  mkdir -p "$RUNDIR"
+  # Arm handlers before publishing the pidfile so a signal during startup is
+  # never fatal.
+  trap cleanup EXIT
+  trap 'exit 0' TERM INT
+  trap 'emit_theme' USR1
+
+  printf '%s\n' "$$" >"$PIDFILE"
+
+  # Push the current theme immediately on connect.
+  emit_theme
+
+  # Drain stdin so the browser's pipe never blocks, and exit when it hangs up.
+  # `<&3` matters: background jobs in bash get /dev/null as stdin, which would
+  # look like EOF immediately and kill us right after the first push.
+  exec 3<&0
+  (while IFS= read -r _; do :; done <&3; kill -TERM "$$" 2>/dev/null) &
+  WATCHDOG_PID=$!
+
+  # Stay alive until the browser closes the pipe. A SIGUSR1 interrupts `wait`,
+  # runs the trap to push, and we resume waiting.
+  while ! wait "$WATCHDOG_PID"; do :; done
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+  main "$@"
+fi
