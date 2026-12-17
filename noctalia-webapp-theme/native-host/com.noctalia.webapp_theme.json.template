@@ -1,0 +1,9 @@
+{
+  "name": "com.noctalia.webapp_theme",
+  "description": "Noctalia palette reader for the web-app theme browser extension",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__EXTENSION_ID__/"
+  ]
+}

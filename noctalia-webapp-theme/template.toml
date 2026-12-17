@@ -1,0 +1,15 @@
+[catalog.noctalia-webapp-theme]
+name = "Noctalia Web App Theme"
+category = "browser"
+
+# Palette export for the Noctalia Web App Theme browser extension. The rendered
+# JSON is the same theme envelope the native host pushes to the extension.
+#
+# The post_hook nudges every running native-messaging host with SIGUSR1 so web
+# apps repaint immediately. `apply.sh install <extension-id> [firefox-addon-id]`
+# registers the host manifests for Chromium-family browsers and Firefox/Zen.
+[templates.noctalia-webapp-theme]
+input_path = "theme.json"
+output_path = "$XDG_CACHE_HOME/noctalia/webapp-theme/theme.json"
+post_hook = "bash '{{ config_dir }}/apply.sh' notify"
+hook_async = false
