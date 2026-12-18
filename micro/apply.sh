@@ -12,15 +12,18 @@ if [ ! -f "$json_file" ] || [ ! -s "$json_file" ]; then
 fi
 
 tmp_file="$(mktemp "${json_file}.tmp.XXXXXX")"
+trap 'rm -f "$tmp_file"' EXIT
 
-if jq '.colorscheme = "noctalia"' "$json_file" >"$tmp_file" 2>/dev/null; then
-    if ! cmp -s "$json_file" "$tmp_file"; then
-        cat "$tmp_file" > "$json_file"
-    fi
+# Micro reads settings.json as JSON5, so edit in place; jq would reject comments.
+if grep -qE '^[[:space:]]*"colorscheme"[[:space:]]*:[[:space:]]*"[^"]*"' "$json_file"; then
+    sed 's/^\([[:space:]]*"colorscheme"[[:space:]]*:[[:space:]]*\)"[^"]*"/\1"noctalia"/' "$json_file" > "$tmp_file"
+elif grep -qF '{' "$json_file"; then
+    sed '0,/[{]/s/{/{\n  "colorscheme": "noctalia",/' "$json_file" > "$tmp_file"
 else
-    # Backup corrupt JSON and create fresh
-    mv "$json_file" "$json_file.bak.$(date +%s)"
-    echo '{"colorscheme": "noctalia"}' > "$json_file"
+    echo "Error: no '{' found in $json_file; leaving it unchanged" >&2
+    exit 1
 fi
 
-rm -f "$tmp_file"
+if ! cmp -s "$json_file" "$tmp_file"; then
+    cat "$tmp_file" > "$json_file"
+fi
