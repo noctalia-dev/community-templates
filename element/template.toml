@@ -1,0 +1,12 @@
+[catalog.element]
+name = "Element"
+category = "chat"
+
+# Noctalia renders an Element custom theme; apply.sh adds it to
+# setting_defaults.custom_themes in Element Desktop's config.json and
+# undo.sh removes it again. See README.md.
+[templates.element]
+input_path = "element.json"
+output_path = "$XDG_CACHE_HOME/noctalia/element/noctalia.json"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+undo_hook = "bash '{{ config_dir }}/undo.sh'"
