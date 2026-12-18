@@ -298,7 +298,9 @@ do_change_color() {
 
 	msg "Changing color of folders to '$SELECTED_COLOR' for '$THEME_NAME' ..."
 	change_color "$SELECTED_COLOR"
-	config --new --set "theme=$THEME_NAME" "color=$SELECTED_COLOR"
+	if [ "$ONCE" -ne 1 ]; then
+		config --new --set "theme=$THEME_NAME" "color=$SELECTED_COLOR"
+	fi
 
 	case "$THEME_NAME" in
 		Papirus-Dark|Papirus-Light)
