@@ -1,0 +1,11 @@
+[catalog.omp]
+name = "omp (oh-my-pi)"
+category = "ai"
+
+[templates.omp_dark]
+input_path = "omp-dark.json"
+output_path = "~/.omp/agent/themes/noctalia-dark.json"
+
+[templates.omp_light]
+input_path = "omp-light.json"
+output_path = "~/.omp/agent/themes/noctalia-light.json"
