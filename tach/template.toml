@@ -1,0 +1,9 @@
+[catalog.tach]
+name = "tach"
+category = "terminal"
+
+[templates.tach]
+input_path = "tach.toml"
+output_path = "$XDG_CONFIG_HOME/tach/themes/noctalia.toml"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+undo_hook = "bash '{{ config_dir }}/undo.sh'"
