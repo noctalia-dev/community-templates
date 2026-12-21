@@ -28,14 +28,14 @@ def section_id(line):
     m = HEADER_RE.match(line.strip())
     if not m:
         return None
-    return m.group(1).replace('"', "").replace(" ", "")
+    return m.group(1).replace('"', "").replace("'", "").replace(" ", "")
 
 
 def key_of(line):
     s = line.strip()
     if not s or s.startswith("#") or s.startswith("[") or "=" not in s:
         return None
-    return s.split("=", 1)[0].strip().replace('"', "").replace(" ", "")
+    return s.split("=", 1)[0].strip().replace('"', "").replace("'", "").replace(" ", "")
 
 
 def parse_colors(lines):
