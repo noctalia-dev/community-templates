@@ -1,0 +1,9 @@
+[catalog.delta]
+name = "delta"
+category = "terminal"
+
+[templates.delta]
+input_path = "delta.gitconfig"
+output_path = "$XDG_CONFIG_HOME/delta/noctalia.gitconfig"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+undo_hook = "bash '{{ config_dir }}/undo.sh'"
