@@ -10,7 +10,7 @@ import os
 import sys
 import tempfile
 
-CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME", os.path.join(os.path.expanduser("~"), ".config"))
+CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
 ELIO_DIR = os.path.join(CONFIG_HOME, "elio")
 COLORS_FILE = os.path.join(ELIO_DIR, "noctalia-colors.toml")
 THEME_FILE = os.path.join(ELIO_DIR, "theme.toml")
