@@ -116,6 +116,22 @@ def write_through(path, content):
         raise
 
 
+def write_backup(src):
+    """Copy src to BACKUP_FILE atomically; src=None creates an empty backup."""
+    directory = os.path.dirname(BACKUP_FILE)
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=directory, prefix=".backup.tmp.")
+    try:
+        with os.fdopen(fd, "wb") as out:
+            if src is not None:
+                with open(src, "rb") as f:
+                    shutil.copyfileobj(f, out)
+        os.replace(tmp, BACKUP_FILE)
+    except BaseException:
+        os.unlink(tmp)
+        raise
+
+
 def apply():
     if not os.path.isfile(COLORS_FILE):
         sys.stderr.write(f"Error: rendered elio colors not found at {COLORS_FILE}\n")
@@ -131,13 +147,12 @@ def apply():
         with open(THEME_FILE, encoding="utf-8") as f:
             user_lines = f.read().splitlines()
         if not backup_exists:
-            shutil.copyfile(THEME_FILE, BACKUP_FILE)
+            write_backup(THEME_FILE)
     else:
         user_lines = []
         if not backup_exists:
-            open(BACKUP_FILE, "w").close()
+            write_backup(None)
 
-    os.makedirs(ELIO_DIR, exist_ok=True)
     content = merge(user_lines, managed)
 
     current = None
