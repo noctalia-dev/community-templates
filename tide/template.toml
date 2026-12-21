@@ -1,0 +1,8 @@
+[catalog.tide]
+name = "Tide Prompt"
+category = "terminal"
+
+[templates.tide]
+input_path = "tide-colors.fish"
+output_path = "$XDG_CONFIG_HOME/fish/conf.d/noctalia-tide.fish"
+requires_path = "$XDG_CONFIG_HOME/fish"
