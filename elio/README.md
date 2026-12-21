@@ -7,9 +7,10 @@ comments and any other settings are left untouched.
 
 ## What is themed
 
-- **Interface palette:** page and panel backgrounds, chrome, borders, text, muted text, accent,
-  selection, the status bars (selection / yank / cut / progress / trash / restore), sidebar, buttons
-  and the path bar.
+- **Interface palette:** borders, text, muted text, accent, selection, the status bars (selection /
+  yank / cut / progress / trash / restore), sidebar and buttons. Background surfaces (page, panels,
+  chrome, path bar, code preview) are **transparent** (`none`), so elio inherits the terminal
+  background — which Noctalia already themes and which respects your terminal's transparency setting.
 - **Code previews:** syntax colors for the built-in code preview (comments, strings, keywords,
   functions, types, and the rest), plus gutter, caret and selection.
 - **File entries:** the `color` of every file class, and of the per-extension, per-filename and
