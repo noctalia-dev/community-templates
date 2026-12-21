@@ -97,3 +97,21 @@ set -gx tide_vi_mode_bg_color_replace {{ colors.tertiary.default.hex_stripped }}
 set -gx tide_vi_mode_color_replace {{ colors.on_tertiary.default.hex_stripped }}
 set -gx tide_vi_mode_bg_color_visual {{ colors.secondary.default.hex_stripped }}
 set -gx tide_vi_mode_color_visual {{ colors.on_secondary.default.hex_stripped }}
+
+# Noctalia's post_hook signals interactive Fish shells after a palette change.
+# Re-source the rendered colors, reload Tide so its cached prompt functions
+# pick them up, and repaint idle prompts. SIGURG is ignored by default on Linux,
+# so shells without this handler ignore it.
+if not functions -q __noctalia_tide_colors_signal
+    function __noctalia_tide_colors_signal --on-signal URG
+        set -l last_status $status
+        if test -f "$__fish_config_dir/conf.d/noctalia-tide.fish"
+            source "$__fish_config_dir/conf.d/noctalia-tide.fish"
+            if functions -q tide
+                tide reload
+            end
+        end
+        commandline -f repaint
+        return $last_status
+    end
+end
