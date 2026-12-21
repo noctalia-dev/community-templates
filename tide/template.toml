@@ -5,4 +5,6 @@ category = "terminal"
 [templates.tide]
 input_path = "tide-colors.fish"
 output_path = "$XDG_CONFIG_HOME/fish/conf.d/noctalia-tide.fish"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+hook_async = false
 requires_path = "$XDG_CONFIG_HOME/fish"
