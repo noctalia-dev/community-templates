@@ -1,0 +1,53 @@
+[delta]
+    syntax-theme = noctalia
+
+    # File headers
+    file-style = bold "{{ colors.primary.default.hex }}"
+    file-decoration-style = "{{ colors.primary.default.hex }}" ul
+
+    # Hunk headers
+    hunk-header-style = file line-number syntax
+    hunk-header-file-style = bold "{{ colors.primary.default.hex }}"
+    hunk-header-line-number-style = "{{ colors.on_surface_variant.default.hex }}"
+    hunk-header-decoration-style = "{{ colors.outline_variant.default.hex }}" box
+
+    # Commit lines
+    commit-style = raw
+    commit-decoration-style = "{{ colors.secondary.default.hex }}" box ul
+
+    # Diff lines
+    minus-style = syntax "{{ colors.error_container.default.hex }}"
+    minus-emph-style = bold "{{ colors.on_error_container.default.hex }}" "{{ colors.error_container.default.hex }}"
+    minus-non-emph-style = minus-style
+    minus-empty-line-marker-style = minus-style
+    plus-style = syntax "{{ colors.tertiary_container.default.hex }}"
+    plus-emph-style = bold "{{ colors.on_tertiary_container.default.hex }}" "{{ colors.tertiary_container.default.hex }}"
+    plus-non-emph-style = plus-style
+    plus-empty-line-marker-style = plus-style
+    zero-style = syntax
+    whitespace-error-style = reverse "{{ colors.error.default.hex }}"
+
+    # Line numbers
+    line-numbers = true
+    line-numbers-left-style = "{{ colors.outline.default.hex }}"
+    line-numbers-right-style = "{{ colors.outline.default.hex }}"
+    line-numbers-minus-style = bold "{{ colors.error.default.hex }}"
+    line-numbers-plus-style = bold "{{ colors.tertiary.default.hex }}"
+    line-numbers-zero-style = "{{ colors.on_surface_variant.default.hex }}"
+
+    # Git blame
+    blame-code-style = syntax
+    blame-palette = "{{ colors.surface_container_low.default.hex }}" "{{ colors.surface_container.default.hex }}" "{{ colors.surface_container_high.default.hex }}"
+    blame-separator-style = "{{ colors.outline_variant.default.hex }}"
+
+    # Grep
+    grep-file-style = "{{ colors.primary.default.hex }}"
+    grep-line-number-style = "{{ colors.tertiary.default.hex }}"
+    grep-context-line-style = syntax
+    grep-match-line-style = syntax
+    grep-match-word-style = syntax bold "{{ colors.tertiary_container.default.hex }}"
+    grep-header-file-style = bold "{{ colors.primary.default.hex }}"
+    grep-header-decoration-style = "{{ colors.outline_variant.default.hex }}" box
+
+    # Misc
+    inline-hint-style = italic "{{ colors.on_surface_variant.default.hex }}"
