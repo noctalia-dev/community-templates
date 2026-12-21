@@ -2,6 +2,7 @@
 name = "beer"
 category = "terminal"
 
-[templates.rio]
+[templates.beer]
 input_path = "beer.toml"
 output_path = "$XDG_CONFIG_HOME/beer/beer.d/noctalia.toml"
+post_hook = "bash '{{ config_dir }}/beer/apply.sh'"
