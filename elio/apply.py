@@ -5,7 +5,12 @@ elio keeps colors and icons in the same theme.toml and has no theme selector, so
 plain file write would clobber the user's icon overrides. Instead this hook replaces
 only the color keys listed in the rendered noctalia-colors.toml, leaving every other
 line (icons, class, comments, unrelated sections) untouched. The original theme.toml
-is backed up once so undo.py can restore it exactly.
+is backed up once so `--undo` can restore it exactly.
+
+Run with `--undo` to revert: a non-empty backup is the user's original file and is
+restored verbatim; an empty backup means this script created theme.toml from scratch,
+so it is removed instead. With no backup there is nothing to revert. The rendered
+colors file is removed too.
 """
 
 import os
@@ -100,6 +105,7 @@ def write_through(path, content):
             f.write(content)
         return
     directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=directory, prefix=".theme.tmp.")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -110,7 +116,7 @@ def write_through(path, content):
         raise
 
 
-def main():
+def apply():
     if not os.path.isfile(COLORS_FILE):
         sys.stderr.write(f"Error: rendered elio colors not found at {COLORS_FILE}\n")
         return 1
@@ -141,6 +147,27 @@ def main():
     if current != content:
         write_through(THEME_FILE, content)
     return 0
+
+
+def undo():
+    if os.path.exists(BACKUP_FILE):
+        if os.path.getsize(BACKUP_FILE) == 0:
+            if os.path.lexists(THEME_FILE):
+                os.remove(THEME_FILE)
+        else:
+            with open(BACKUP_FILE, encoding="utf-8") as f:
+                write_through(THEME_FILE, f.read())
+        os.remove(BACKUP_FILE)
+
+    if os.path.lexists(COLORS_FILE):
+        os.remove(COLORS_FILE)
+    return 0
+
+
+def main():
+    if "--undo" in sys.argv[1:]:
+        return undo()
+    return apply()
 
 
 if __name__ == "__main__":

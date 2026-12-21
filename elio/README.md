@@ -39,7 +39,7 @@ your original `theme.toml` to `theme.toml.noctalia-backup`. The backup is writte
 theme changes, so it always reflects your pre-Noctalia theme. If `theme.toml` did not exist, the hook
 creates a colors-only one and records an empty backup.
 
-The undo-hook (`undo.py`) runs when you disable the template: it restores `theme.toml` from the backup
+The undo-hook (`apply.py --undo`) runs when you disable the template: it restores `theme.toml` from the backup
 (or removes it if the hook created it), then deletes the backup and the rendered colors file. With no
 backup it does nothing.
 
