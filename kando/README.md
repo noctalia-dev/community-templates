@@ -89,5 +89,7 @@ The Flatpak entries are skipped unless `~/.var/app/menu.kando.Kando` exists.
   the theme for you; selecting **Noctalia** once in Kando's Menu Themes dialog is
   required.
 - Two template entries per installation write `theme.css` and `theme.json5`. The
-  `theme.json5` entry carries the reload hook with `hook_async = false` so both files
-  exist before Kando is asked to reload.
+  `theme.json5` entry is processed first (`index = 0`); the `theme.css` entry carries the
+  reload hook (`index = 1`, `hook_async = false`). Noctalia only runs a post-hook when
+  that template's output changed, and only `theme.css` changes with the palette, so the
+  hook must live on the CSS entry.
