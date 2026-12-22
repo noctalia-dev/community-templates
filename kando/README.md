@@ -36,8 +36,8 @@ Kando's Menu Themes dialog for this theme.
 
 ## Requirements
 
-- [Kando](https://kando.menu) 3.0.1 or newer (tested with 3.0.1)
-- Noctalia 5.4.0 or newer (tested with 5.8.0)
+- [Kando](https://kando.menu) (tested with 3.0.1)
+- Noctalia (tested with 5.8.0)
 
 ## Setup
 
