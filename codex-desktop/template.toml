@@ -1,0 +1,9 @@
+[catalog.codex-desktop]
+name = "Codex Desktop"
+category = "ai"
+
+[templates.codex_desktop_chrome_theme]
+input_path = "chrome-theme.toml"
+output_path = "$XDG_CACHE_HOME/noctalia/codex-desktop/chrome-theme.toml"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+undo_hook = "bash '{{ config_dir }}/undo.sh'"
