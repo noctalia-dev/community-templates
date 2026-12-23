@@ -1,0 +1,36 @@
+# Managed by the Noctalia "codex-desktop" template. Edits here are overwritten
+# on every palette change. Change the template, not this file.
+
+[desktop.appearanceDarkChromeTheme]
+accent = "{{colors.primary.dark.hex}}"
+accentSource = "custom"
+contrast = 60
+ink = "{{colors.on_surface.dark.hex}}"
+opaqueWindows = true
+surface = "{{colors.surface.dark.hex}}"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+ui = "Inter"
+code = "JetBrainsMono Nerd Font Mono"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "{{colors.tertiary.dark.hex}}"
+diffRemoved = "{{colors.error.dark.hex}}"
+skill = "{{colors.secondary.dark.hex}}"
+
+[desktop.appearanceLightChromeTheme]
+accent = "{{colors.primary.light.hex}}"
+accentSource = "custom"
+contrast = 45
+ink = "{{colors.on_surface.light.hex}}"
+opaqueWindows = true
+surface = "{{colors.surface.light.hex}}"
+
+[desktop.appearanceLightChromeTheme.fonts]
+ui = "Inter"
+code = "JetBrainsMono Nerd Font Mono"
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "{{colors.tertiary.light.hex}}"
+diffRemoved = "{{colors.error.light.hex}}"
+skill = "{{colors.secondary.light.hex}}"
