@@ -1,0 +1,17 @@
+[catalog.krita]
+name = "Krita"
+category = "graphics"
+
+[templates.krita_native]
+input_path = "Noctalia.colors"
+output_path = "$XDG_DATA_HOME/krita/color-schemes/Noctalia.colors"
+requires_path = "$XDG_CONFIG_HOME/kritarc"
+post_hook = "python3 '{{ config_dir }}/apply.py'"
+hook_async = false
+
+[templates.krita_flatpak]
+input_path = "Noctalia.colors"
+output_path = "~/.var/app/org.kde.krita/data/krita/color-schemes/Noctalia.colors"
+requires_path = "~/.var/app/org.kde.krita"
+post_hook = "python3 '{{ config_dir }}/apply.py'"
+hook_async = false
