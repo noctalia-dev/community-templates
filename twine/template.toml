@@ -1,0 +1,8 @@
+[catalog.twine]
+name = "Twine"
+category = "editor"
+
+# O Twine (nativo ou Flatpak) lê user.css da pasta Twine dentro de Documentos.
+[templates.twine]
+input_path = "user.css"
+output_path_dynamic = '''d="$(xdg-user-dir DOCUMENTS)/Twine"; if [ -d "$d" ]; then echo "$d/user.css"; fi'''
