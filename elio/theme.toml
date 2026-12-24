@@ -1,0 +1,1084 @@
+# Noctalia colors for elio (colors only).
+# Background surfaces are "none" (transparent) so elio inherits the terminal
+# background, which Noctalia already themes and which respects the terminal's
+# transparency setting. Text, borders, selection and status bars use `.default`,
+# which resolves to the active mode, so they follow both dark and light palettes.
+# apply.py merges these color keys into the user's theme.toml, leaving icons and
+# all other settings untouched.
+
+[palette]
+bg = "none"
+chrome = "none"
+chrome_alt = "none"
+chip_text = "{{ colors.on_primary.default.hex }}"
+panel = "none"
+panel_alt = "none"
+surface = "none"
+elevated = "none"
+border = "{{ colors.outline_variant.default.hex }}"
+text = "{{ colors.on_surface.default.hex }}"
+muted = "{{ colors.on_surface_variant.default.hex }}"
+accent = "{{ colors.primary.default.hex }}"
+accent_soft = "none"
+accent_text = "{{ colors.on_surface.default.hex }}"
+selected_bg = "{{ colors.secondary_container.default.hex }}"
+selected_border = "{{ colors.primary.default.hex }}"
+selection_bar = "{{ colors.tertiary.default.hex }}"
+yank_bar = "{{ colors.terminal_normal_green.default.hex }}"
+cut_bar = "{{ colors.error.default.hex }}"
+progress_bar = "{{ colors.primary.default.hex }}"
+trash_bar = "{{ colors.error.default.hex }}"
+restore_bar = "{{ colors.tertiary.default.hex }}"
+sidebar_active = "{{ colors.surface_container_high.default.hex }}"
+button_bg = "none"
+button_disabled_bg = "none"
+path_bg = "none"
+
+[preview.code]
+fg = "{{ colors.on_surface.default.hex }}"
+bg = "none"
+selection_bg = "{{ colors.secondary_container.default.hex }}"
+selection_fg = "{{ colors.on_secondary_container.default.hex }}"
+caret = "{{ colors.primary.default.hex }}"
+line_highlight = "none"
+line_number = "{{ colors.on_surface_variant.default.hex }}"
+comment = "{{ colors.on_surface_variant.default.hex | darken 10 }}"
+string = "{{ colors.terminal_normal_green.default.hex }}"
+constant = "{{ colors.terminal_normal_yellow.default.hex }}"
+keyword = "{{ colors.terminal_normal_blue.default.hex }}"
+function = "{{ colors.terminal_normal_cyan.default.hex }}"
+type = "{{ colors.terminal_normal_magenta.default.hex }}"
+parameter = "{{ colors.terminal_normal_yellow.default.hex }}"
+tag = "{{ colors.terminal_normal_green.default.hex }}"
+operator = "{{ colors.terminal_normal_cyan.default.hex }}"
+macro = "{{ colors.terminal_normal_red.default.hex }}"
+invalid = "{{ colors.error.default.hex }}"
+
+[classes.directory]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[classes.symlink_directory]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[classes.broken_symlink]
+color = "{{ colors.error.default.hex }}"
+
+[classes.code]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[classes.config]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[classes.document]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[classes.license]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[classes.image]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[classes.audio]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[classes.video]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[classes.archive]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[classes.font]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[classes.data]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[classes.file]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.json]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.jsonc]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.json5]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.csv]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.tsv]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.ipynb]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.o]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.obj]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.a]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.lib]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.so]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.dylib]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.dll]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.wasm]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.desktop]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.xcf]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.pdf]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[extensions.epub]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.mobi]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.azw3]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.ico]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.iso]
+color = "{{ colors.on_surface_variant.default.hex }}"
+
+[extensions.rpm]
+color = "{{ colors.terminal_normal_red.default.hex | darken 15 }}"
+
+[extensions.torrent]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.hash]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.sha1]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.sha256]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.sha512]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.md5]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.log]
+color = "{{ colors.on_surface_variant.default.hex }}"
+
+[extensions.srt]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.vtt]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.ass]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.ssa]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.ttml]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.sbv]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.smi]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.keys]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.p12]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.pfx]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.pem]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.crt]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.cer]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.csr]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.key]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.deb]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[extensions.apk]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.aab]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[extensions.apkg]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.zst]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.zest]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.appimage]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.exe]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.jar]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.mjs]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.cjs]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.mts]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.cts]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.lock]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.rs]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.ts]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.tsx]
+color = "{{ colors.terminal_bright_blue.default.hex }}"
+
+[extensions.js]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.jsx]
+color = "{{ colors.terminal_bright_blue.default.hex }}"
+
+[extensions.py]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.go]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[extensions.sh]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.bash]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.zsh]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.fish]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.c]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.cpp]
+color = "{{ colors.terminal_bright_blue.default.hex }}"
+
+[extensions.cocci]
+color = "{{ colors.terminal_bright_blue.default.hex }}"
+
+[extensions.h]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.hpp]
+color = "{{ colors.terminal_bright_blue.default.hex }}"
+
+[extensions.java]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.lua]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.php]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.rb]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[extensions.swift]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.kt]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[extensions.vue]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.svelte]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.astro]
+color = "{{ colors.on_surface.default.hex }}"
+
+[extensions.html]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.htm]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions.xml]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.xsd]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.xsl]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.xslt]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions.css]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[extensions.scss]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[extensions.md]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.markdown]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.mdown]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.mkd]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.mdx]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.qmd]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.txt]
+color = "{{ colors.on_surface_variant.default.hex }}"
+
+[extensions.tex]
+color = "{{ colors.terminal_normal_green.default.hex | darken 15 }}"
+
+[extensions.ltx]
+color = "{{ colors.terminal_normal_green.default.hex | darken 15 }}"
+
+[extensions.sty]
+color = "{{ colors.terminal_normal_green.default.hex | darken 15 }}"
+
+[extensions.cls]
+color = "{{ colors.terminal_normal_green.default.hex | darken 15 }}"
+
+[extensions.bib]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions.sql]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions.nix]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions.dart]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[extensions.zig]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."Cargo.lock"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."package.json"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files."package-lock.json"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."tsconfig.json"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."angular.json"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[files."ng-package.json"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[files."Dockerfile"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."compose.yml"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."compose.yaml"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."docker-compose.yml"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."docker-compose.yaml"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."README.md"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."AUTHORS"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."AUTHORS.md"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."AUTHORS.txt"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."CONTRIBUTORS"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."CONTRIBUTORS.md"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files.".gitignore"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".gitkeep"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".env"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files.".npmrc"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[files.".yarnrc.yml"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."pnpm-lock.yaml"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."yarn.lock"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."bun.lock"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."bun.lockb"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."pnpm-workspace.yaml"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."biome.json"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."turbo.json"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[files."deno.json"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."deno.jsonc"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."poetry.lock"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."requirements.txt"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files."go.mod"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."go.sum"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."vite.config.ts"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."vite.config.js"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."vite.config.mjs"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."vite.config.mts"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."tailwind.config.ts"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."tailwind.config.js"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."tailwind.config.mjs"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."eslint.config.js"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."eslint.config.mjs"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."eslint.config.ts"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."prettier.config.js"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."prettier.config.mjs"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."prettier.config.ts"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files."postcss.config.js"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."postcss.config.cjs"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."jest.config.js"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."jest.config.ts"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."vitest.config.ts"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."vitest.config.js"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."svelte.config.js"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."astro.config.mjs"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[files."nuxt.config.ts"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."nuxt.config.js"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files.".prettierrc"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".prettierignore"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".editorconfig"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[files."Makefile"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."GNUmakefile"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."BSDmakefile"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files."Kyuafile"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files."PKGBUILD"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files."justfile"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."flake.nix"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files.".dockerignore"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files.".gitattributes"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".gitmodules"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[files.".node-version"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files.".nvmrc"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files.".python-version"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."Pipfile"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."Pipfile.lock"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."uv.lock"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."go.work"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[files."go.work.sum"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."next.config.js"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[files."next.config.ts"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[directories.".git"]
+color = "{{ colors.on_surface_variant.default.hex }}"
+
+[directories.".config"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[directories.".github"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[directories.".vscode"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".idea"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories.".cargo"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[directories.".ssh"]
+color = "{{ colors.on_surface.default.hex }}"
+
+[directories.".cache"]
+color = "{{ colors.on_surface_variant.default.hex }}"
+
+[directories.".npm"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[directories.".yarn"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories.".pnpm-store"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[directories.".venv"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."venv"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."node_modules"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."tests"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."test"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."__tests__"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."scripts"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."build"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."dist"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".next"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".nuxt"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".svelte-kit"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".astro"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories.".angular"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[directories."public"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."Public"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."publico"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."Publico"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."público"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."Público"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."pictures"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."Pictures"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."imagenes"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."Imagenes"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."imágenes"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."Imágenes"]
+color = "{{ colors.terminal_normal_cyan.default.hex }}"
+
+[directories."documents"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[directories."Documents"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[directories."documentos"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[directories."Documentos"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[directories."downloads"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."Downloads"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."descargas"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."Descargas"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[directories."music"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."Music"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."musica"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."Musica"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."música"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."Música"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."videos"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."Videos"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."vídeos"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."Vídeos"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[directories."desktop"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."Desktop"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."escritorio"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."Escritorio"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."assets"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."coverage"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."tmp"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."temp"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."out"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."target"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."bin"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."lib"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."vendor"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."src"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."config"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[directories."docs"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."cbl"]
+color = "{{ colors.terminal_normal_blue.default.hex | darken 15 }}"
+
+[extensions."cbr"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions."cbz"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[extensions."clj"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."cljc"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."cljs"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."cob"]
+color = "{{ colors.terminal_normal_blue.default.hex | darken 15 }}"
+
+[extensions."cobol"]
+color = "{{ colors.terminal_normal_blue.default.hex | darken 15 }}"
+
+[extensions."cpy"]
+color = "{{ colors.terminal_normal_blue.default.hex | darken 15 }}"
+
+[extensions."cs"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."csx"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."diff"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."doc"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."docm"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."docx"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."edn"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."ex"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."exs"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."f"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."f03"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."f08"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."f90"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."f95"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."for"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."fpp"]
+color = "{{ colors.terminal_normal_magenta.default.hex | darken 15 }}"
+
+[extensions."gradle"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."groovy"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."gvy"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."hcl"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."hs"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."jl"]
+color = "{{ colors.terminal_bright_magenta.default.hex }}"
+
+[extensions."just"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."lhs"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."odp"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."ods"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."odt"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."pages"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."patch"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."pl"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."pm"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."pod"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."pptm"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."pptx"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[extensions."ps1"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."psd1"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."psm1"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."qml"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."r"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[extensions."sbt"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[extensions."scala"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[extensions."tf"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."tfbackend"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."tfvars"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[extensions."xlsm"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."xlsx"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[extensions."ziggy"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files.".justfile"]
+color = "{{ colors.terminal_normal_red.default.hex | rotate_hue 30 }}"
+
+[files.".rprofile"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files.".terraform.lock.hcl"]
+color = "{{ colors.terminal_normal_magenta.default.hex }}"
+
+[files."bb.edn"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."build.gradle"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."build.sbt"]
+color = "{{ colors.terminal_normal_red.default.hex }}"
+
+[files."build.zig.zon"]
+color = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+[files."containerfile"]
+color = "{{ colors.terminal_normal_blue.default.hex }}"
+
+[files."deps.edn"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."init.gradle"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."project.clj"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."settings.gradle"]
+color = "{{ colors.terminal_normal_green.default.hex }}"
+
+[files."shadow-cljs.edn"]
+color = "{{ colors.terminal_normal_green.default.hex }}"

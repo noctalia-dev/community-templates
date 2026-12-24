@@ -1,0 +1,11 @@
+[catalog.elio]
+name = "elio"
+category = "terminal"
+
+# Renders a colors-only theme; apply.py merges the color keys into elio's
+# theme.toml (preserving icons and other settings) and apply.py --undo restores it.
+[templates.elio]
+input_path = "theme.toml"
+output_path = "$XDG_CONFIG_HOME/elio/noctalia-colors.toml"
+post_hook = "python3 '{{ config_dir }}/apply.py'"
+undo_hook = "python3 '{{ config_dir }}/apply.py' --undo"
