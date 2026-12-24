@@ -1,0 +1,70 @@
+{
+  "name": "Noctalia Dark",
+  "base": "winc-night",
+  "dark": true,
+  "colors": {
+    "frame": "{{ colors.surface_container.dark.hex }}",
+    "card": "{{ colors.surface.dark.hex }}",
+    "popup": "{{ colors.surface_container_high.dark.hex }}",
+    "text": "{{ colors.on_surface.dark.hex }}",
+    "textMuted": "{{ colors.on_surface_variant.dark.hex }}",
+    "textDim": "{{ colors.outline.dark.hex }}",
+    "accent": "{{ colors.primary.dark.hex }}",
+    // Winc always draws white text on accentFill, so use a fixed dark tone.
+    "accentFill": "{{ palettes.primary.40.hex }}",
+    "selection": "{{ colors.primary_container.dark.hex }}",
+    "error": "{{ colors.error.dark.hex }}",
+    "warning": "{{ colors.terminal_normal_yellow.dark.hex }}",
+    "gutter": {
+      "normal": "{{ colors.outline.dark.hex }}",
+      "current": "{{ colors.on_surface_variant.dark.hex }}"
+    },
+    "git": {
+      "modified": "{{ colors.terminal_normal_blue.dark.hex }}",
+      "added": "{{ colors.terminal_normal_green.dark.hex }}",
+      "deleted": "{{ colors.terminal_normal_red.dark.hex }}",
+      "conflict": "{{ colors.terminal_normal_yellow.dark.hex }}",
+      "untracked": "{{ colors.terminal_normal_green.dark.hex }}"
+    },
+    "syntax": {
+      "text": "{{ colors.on_surface.dark.hex }}",
+      "keyword": "{{ colors.terminal_normal_magenta.dark.hex }}",
+      "type": "{{ colors.terminal_bright_blue.dark.hex }}",
+      "string": "{{ colors.terminal_normal_green.dark.hex }}",
+      "number": "{{ colors.terminal_normal_yellow.dark.hex }}",
+      "comment": "{{ colors.on_surface_variant.dark.hex }}",
+      "function": "{{ colors.primary.dark.hex }}",
+      "decorator": "{{ colors.terminal_bright_red.dark.hex }}",
+      "property": "{{ colors.terminal_bright_cyan.dark.hex }}",
+      "interpolation": "{{ colors.terminal_normal_cyan.dark.hex }}",
+      "variable": "{{ colors.on_surface.dark.hex }}",
+      "parameter": "{{ colors.on_surface.dark.hex }}",
+      "constant": "{{ colors.terminal_bright_magenta.dark.hex }}",
+      "namespace": "{{ colors.terminal_bright_blue.dark.hex }}",
+      "builtin": "{{ colors.terminal_bright_cyan.dark.hex }}",
+      "operator": "{{ colors.terminal_normal_cyan.dark.hex }}",
+      "tag": "{{ colors.terminal_bright_red.dark.hex }}",
+      "attribute": "{{ colors.terminal_bright_cyan.dark.hex }}",
+      "escape": "{{ colors.terminal_bright_yellow.dark.hex }}",
+      "macro": "{{ colors.terminal_bright_red.dark.hex }}"
+    },
+    "ansi": {
+      "black": "{{ colors.terminal_normal_black.dark.hex }}",
+      "red": "{{ colors.terminal_normal_red.dark.hex }}",
+      "green": "{{ colors.terminal_normal_green.dark.hex }}",
+      "yellow": "{{ colors.terminal_normal_yellow.dark.hex }}",
+      "blue": "{{ colors.terminal_normal_blue.dark.hex }}",
+      "magenta": "{{ colors.terminal_normal_magenta.dark.hex }}",
+      "cyan": "{{ colors.terminal_normal_cyan.dark.hex }}",
+      "white": "{{ colors.terminal_normal_white.dark.hex }}",
+      "brightBlack": "{{ colors.terminal_bright_black.dark.hex }}",
+      "brightRed": "{{ colors.terminal_bright_red.dark.hex }}",
+      "brightGreen": "{{ colors.terminal_bright_green.dark.hex }}",
+      "brightYellow": "{{ colors.terminal_bright_yellow.dark.hex }}",
+      "brightBlue": "{{ colors.terminal_bright_blue.dark.hex }}",
+      "brightMagenta": "{{ colors.terminal_bright_magenta.dark.hex }}",
+      "brightCyan": "{{ colors.terminal_bright_cyan.dark.hex }}",
+      "brightWhite": "{{ colors.terminal_bright_white.dark.hex }}"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[catalog.winc]
+name = "Winc"
+category = "editor"
+
+[templates.winc_dark]
+input_path = "noctalia-dark.json"
+output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia-dark.json"
+
+[templates.winc_light]
+input_path = "noctalia-light.json"
+output_path = "$XDG_CONFIG_HOME/winc/themes/noctalia-light.json"

@@ -1,0 +1,71 @@
+{
+  "name": "Noctalia Light",
+  "base": "winc-day",
+  "dark": false,
+  "colors": {
+    "frame": "{{ colors.surface_container.light.hex }}",
+    "card": "{{ colors.surface.light.hex }}",
+    "popup": "{{ colors.surface_container_high.light.hex }}",
+    "text": "{{ colors.on_surface.light.hex }}",
+    "textMuted": "{{ colors.on_surface_variant.light.hex }}",
+    "textDim": "{{ colors.outline.light.hex }}",
+    "accent": "{{ colors.primary.light.hex }}",
+    // Winc always draws white text on accentFill, so use a fixed dark tone.
+    "accentFill": "{{ palettes.primary.40.hex }}",
+    "selection": "{{ colors.primary_container.light.hex }}",
+    "error": "{{ colors.error.light.hex }}",
+    "warning": "{{ colors.terminal_normal_yellow.light.hex | set_lightness 30 }}",
+    "gutter": {
+      "normal": "{{ colors.outline.light.hex }}",
+      "current": "{{ colors.on_surface_variant.light.hex }}"
+    },
+    "git": {
+      "modified": "{{ colors.terminal_normal_blue.light.hex | set_lightness 30 }}",
+      "added": "{{ colors.terminal_normal_green.light.hex | set_lightness 30 }}",
+      "deleted": "{{ colors.terminal_normal_red.light.hex | set_lightness 30 }}",
+      "conflict": "{{ colors.terminal_normal_yellow.light.hex | set_lightness 30 }}",
+      "untracked": "{{ colors.terminal_normal_green.light.hex | set_lightness 30 }}"
+    },
+    // Many light palettes have pale terminal colors: darken them, keeping the hue.
+    "syntax": {
+      "text": "{{ colors.on_surface.light.hex }}",
+      "keyword": "{{ colors.terminal_normal_magenta.light.hex | set_lightness 30 }}",
+      "type": "{{ colors.terminal_bright_blue.light.hex | set_lightness 30 }}",
+      "string": "{{ colors.terminal_normal_green.light.hex | set_lightness 30 }}",
+      "number": "{{ colors.terminal_normal_yellow.light.hex | set_lightness 30 }}",
+      "comment": "{{ colors.on_surface_variant.light.hex }}",
+      "function": "{{ colors.primary.light.hex | set_lightness 30 }}",
+      "decorator": "{{ colors.terminal_bright_red.light.hex | set_lightness 30 }}",
+      "property": "{{ colors.terminal_bright_cyan.light.hex | set_lightness 30 }}",
+      "interpolation": "{{ colors.terminal_normal_cyan.light.hex | set_lightness 30 }}",
+      "variable": "{{ colors.on_surface.light.hex }}",
+      "parameter": "{{ colors.on_surface.light.hex }}",
+      "constant": "{{ colors.terminal_bright_magenta.light.hex | set_lightness 30 }}",
+      "namespace": "{{ colors.terminal_bright_blue.light.hex | set_lightness 30 }}",
+      "builtin": "{{ colors.terminal_bright_cyan.light.hex | set_lightness 30 }}",
+      "operator": "{{ colors.terminal_normal_cyan.light.hex | set_lightness 30 }}",
+      "tag": "{{ colors.terminal_bright_red.light.hex | set_lightness 30 }}",
+      "attribute": "{{ colors.terminal_bright_cyan.light.hex | set_lightness 30 }}",
+      "escape": "{{ colors.terminal_bright_yellow.light.hex | set_lightness 30 }}",
+      "macro": "{{ colors.terminal_bright_red.light.hex | set_lightness 30 }}"
+    },
+    "ansi": {
+      "black": "{{ colors.terminal_normal_black.light.hex }}",
+      "red": "{{ colors.terminal_normal_red.light.hex }}",
+      "green": "{{ colors.terminal_normal_green.light.hex }}",
+      "yellow": "{{ colors.terminal_normal_yellow.light.hex }}",
+      "blue": "{{ colors.terminal_normal_blue.light.hex }}",
+      "magenta": "{{ colors.terminal_normal_magenta.light.hex }}",
+      "cyan": "{{ colors.terminal_normal_cyan.light.hex }}",
+      "white": "{{ colors.terminal_normal_white.light.hex }}",
+      "brightBlack": "{{ colors.terminal_bright_black.light.hex }}",
+      "brightRed": "{{ colors.terminal_bright_red.light.hex }}",
+      "brightGreen": "{{ colors.terminal_bright_green.light.hex }}",
+      "brightYellow": "{{ colors.terminal_bright_yellow.light.hex }}",
+      "brightBlue": "{{ colors.terminal_bright_blue.light.hex }}",
+      "brightMagenta": "{{ colors.terminal_bright_magenta.light.hex }}",
+      "brightCyan": "{{ colors.terminal_bright_cyan.light.hex }}",
+      "brightWhite": "{{ colors.terminal_bright_white.light.hex }}"
+    }
+  }
+}
