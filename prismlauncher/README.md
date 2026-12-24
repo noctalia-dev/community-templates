@@ -6,6 +6,7 @@ Enable **Prism Launcher** in **Noctalia Settings -> Templates**. The manifest wr
 
 - Native: `$XDG_DATA_HOME/PrismLauncher/themes/Matugen/theme.json`
 - Flatpak: `~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/themes/Matugen/theme.json`
+- FreesmLauncher (native): `$XDG_DATA_HOME/FreesmLauncher/themes/Matugen/theme.json`
 
 Install Prism Launcher and select **Matugen** in its theme settings manually. Both outputs are unconditional; the manifest does not check which installation exists.
 
