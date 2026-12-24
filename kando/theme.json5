@@ -1,0 +1,35 @@
+//////////////////////////////////////////////////////////////////////////////////////////
+// Noctalia menu theme for Kando.
+//
+// All colors are rendered into kando.css from Noctalia's active palette on every theme
+// change, so this theme exposes no editable colors in Kando's Menu Themes dialog.
+//////////////////////////////////////////////////////////////////////////////////////////
+
+{
+  name: 'Noctalia',
+  author: 'rovrn',
+  license: 'CC0-1.0',
+  themeVersion: '1.0',
+
+  // Theme engine version this theme was created for.
+  engineVersion: 1,
+
+  // When a menu is opened too close to a screen's edge, it is moved away from the edge
+  // by this amount of pixels.
+  maxMenuRadius: 160,
+
+  // The width at which the center text is wrapped.
+  centerTextWrapWidth: 95,
+
+  // This theme draws child items below their parent items.
+  drawChildrenBelow: true,
+
+  // Draw the thin lines between adjacent menu items.
+  drawSelectionWedges: true,
+
+  // No user-configurable colors: every color follows the Noctalia palette.
+  colors: {},
+
+  // This theme is very simple and only uses one layer for the menu items.
+  layers: [{ class: 'quick-key', content: 'quick-select-key' }, { class: 'icon-layer', content: 'icon' }],
+}

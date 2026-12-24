@@ -1,0 +1,29 @@
+[catalog.kando]
+name = "Kando"
+category = "launcher"
+
+[templates.kando-theme]
+input_path = "theme.json5"
+output_path = "$XDG_CONFIG_HOME/kando/menu-themes/noctalia/theme.json5"
+index = 0
+
+[templates.kando]
+input_path = "kando.css"
+output_path = "$XDG_CONFIG_HOME/kando/menu-themes/noctalia/theme.css"
+post_hook = "bash '{{ config_dir }}/apply.sh' native"
+hook_async = false
+index = 1
+
+[templates.kando-flatpak-theme]
+input_path = "theme.json5"
+output_path = "~/.var/app/menu.kando.Kando/config/kando/menu-themes/noctalia/theme.json5"
+index = 2
+requires_path = "~/.var/app/menu.kando.Kando"
+
+[templates.kando-flatpak]
+input_path = "kando.css"
+output_path = "~/.var/app/menu.kando.Kando/config/kando/menu-themes/noctalia/theme.css"
+post_hook = "bash '{{ config_dir }}/apply.sh' flatpak"
+hook_async = false
+index = 3
+requires_path = "~/.var/app/menu.kando.Kando"
