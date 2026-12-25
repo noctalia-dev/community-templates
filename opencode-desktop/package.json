@@ -1,0 +1,8 @@
+{
+  "name": "noctalia-theme",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "./gui-experimental": "./gui-experimental/plugin.toml"
+  }
+}

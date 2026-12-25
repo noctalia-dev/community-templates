@@ -1,0 +1,15 @@
+[catalog.opencode-desktop]
+name = "OpenCode Desktop"
+category = "ai"
+
+[templates.opencode_desktop_package]
+input_path = "package.json"
+output_path = "$XDG_CONFIG_HOME/opencode/plugins/noctalia-theme/package.json"
+
+[templates.opencode_desktop_manifest]
+input_path = "plugin.toml"
+output_path = "$XDG_CONFIG_HOME/opencode/plugins/noctalia-theme/gui-experimental/plugin.toml"
+
+[templates.opencode_desktop_theme]
+input_path = "init.js"
+output_path = "$XDG_CONFIG_HOME/opencode/plugins/noctalia-theme/gui-experimental/init.js"

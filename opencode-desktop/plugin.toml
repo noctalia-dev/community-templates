@@ -1,0 +1,5 @@
+id = "noctalia-theme"
+name = "Noctalia Theme"
+version = "1.0.0"
+contract = "1.15"
+entry = "init.js"
