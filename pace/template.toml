@@ -1,0 +1,7 @@
+[catalog.pace]
+name = "Pace"
+category = "misc"
+
+[templates.pace]
+input_path = "colors.ini"
+output_path = "$XDG_CONFIG_HOME/pace/colors.ini"
