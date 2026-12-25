@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-config_file="$HOME/.pi/agent/settings.json"
+agent_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+
+if [ "${1:-}" = output ]; then
+    printf '%s/themes/noctalia.json\n' "$agent_dir"
+    exit 0
+fi
+
+config_file="$agent_dir/settings.json"
 
 mkdir -p "$(dirname "$config_file")"
 

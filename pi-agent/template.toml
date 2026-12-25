@@ -4,5 +4,5 @@ category = "ai"
 
 [templates.pi-agent]
 input_path = "pi-theme.json"
-output_path = "~/.pi/agent/themes/noctalia.json"
+output_path_dynamic = "bash '{{ config_dir }}/apply.sh' output"
 post_hook = "bash '{{ config_dir }}/apply.sh'"
