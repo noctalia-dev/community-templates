@@ -369,13 +369,23 @@ menuitem:where([_moz-menuactive="true"]:not([disabled="true"])) :is(.menu-text, 
 toolbarbutton.zen-glance-sidebar-close.toolbarbutton-1,
 toolbarbutton.zen-glance-sidebar-open.toolbarbutton-1,
 toolbarbutton.zen-glance-sidebar-split.toolbarbutton-1 {
-	background-color: var(--overlay) !important;
+	background-color: var(--primary) !important;
+	--toolbarbutton-icon-fill: var(--base) !important;
+	fill: var(--base) !important;
+	color: var(--base) !important;
+}
+
+toolbarbutton:is(.zen-glance-sidebar-close, .zen-glance-sidebar-open, .zen-glance-sidebar-split) > .toolbarbutton-icon {
+	-moz-context-properties: fill, fill-opacity !important;
+	background-color: transparent !important;
+	fill: var(--base) !important;
+	color: var(--base) !important;
 }
 
 toolbarbutton.zen-glance-sidebar-close.toolbarbutton-1:hover,
 toolbarbutton.zen-glance-sidebar-open.toolbarbutton-1:hover,
 toolbarbutton.zen-glance-sidebar-split.toolbarbutton-1:hover {
-	background-color: var(--hl_low) !important;
+	background-color: color-mix(in srgb, var(--primary) 85%, var(--text)) !important;
 }
 
 /* --- Extensions Hover Style --- */
