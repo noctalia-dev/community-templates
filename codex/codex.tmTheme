@@ -31,7 +31,7 @@
         <key>fontStyle</key>
         <string>italic</string>
         <key>foreground</key>
-        <string>{{colors.outline.default.hex}}</string>
+        <string>{{colors.on_surface_variant.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -42,7 +42,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.secondary_fixed_dim.default.hex}}</string>
+        <string>{{colors.secondary.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -53,7 +53,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.primary_fixed_dim.default.hex}}</string>
+        <string>{{colors.primary.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -97,7 +97,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.tertiary_fixed_dim.default.hex}}</string>
+        <string>{{colors.tertiary.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -108,7 +108,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.error.default.hex}}</string>
+        <string>{{colors.on_error_container.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -119,7 +119,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.error.default.hex}}</string>
+        <string>{{colors.on_error_container.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -142,10 +142,8 @@
       <string>markup.inserted</string>
       <key>settings</key>
       <dict>
-        <key>background</key>
-        <string>#022800</string>
         <key>foreground</key>
-        <string>{{colors.secondary_fixed_dim.default.hex}}</string>
+        <string>{{colors.secondary.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -155,10 +153,8 @@
       <string>markup.deleted</string>
       <key>settings</key>
       <dict>
-        <key>background</key>
-        <string>#3d0100</string>
         <key>foreground</key>
-        <string>{{colors.error.default.hex}}</string>
+        <string>{{colors.on_error_container.default.hex}}</string>
       </dict>
     </dict>
     <dict>
@@ -169,7 +165,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{colors.tertiary_fixed_dim.default.hex}}</string>
+        <string>{{colors.tertiary.default.hex}}</string>
       </dict>
     </dict>
   </array>
