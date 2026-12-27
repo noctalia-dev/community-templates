@@ -1,0 +1,7 @@
+[catalog.omp]
+name = "omp (oh-my-pi)"
+category = "ai"
+
+[templates.omp]
+input_path = "omp.json"
+output_path = "~/.omp/agent/themes/noctalia.json"
