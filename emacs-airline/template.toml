@@ -1,0 +1,10 @@
+[catalog.emacs-airline]
+name = "Emacs Airline"
+category = "editor"
+
+# Companion to the built-in Emacs template: themes the mode line through the
+# airline-themes package. See README.md for installation.
+[templates.emacs-airline]
+input_path = "airline-noctalia-theme.el"
+output_path_dynamic = "bash '{{ config_dir }}/output-path.sh'"
+undo_hook = "bash '{{ config_dir }}/undo.sh'"
