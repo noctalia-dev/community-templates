@@ -1,0 +1,9 @@
+[catalog.readest]
+name = "Readest"
+category = "misc"
+
+[templates.readest]
+input_path = "readest.json"
+output_path = "$XDG_CONFIG_HOME/com.bilingify.readest/noctalia-theme.json"
+requires_path = "$XDG_CONFIG_HOME/com.bilingify.readest/settings.json"
+post_hook = "python3 '{{ config_dir }}/apply.py' &"
