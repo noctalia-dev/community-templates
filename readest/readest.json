@@ -1,0 +1,16 @@
+{
+  "name": "noctalia",
+  "label": "Noctalia",
+  "colors": {
+    "light": {
+      "bg": "{{ colors.surface.light.hex }}",
+      "fg": "{{ colors.on_surface.light.hex }}",
+      "primary": "{{ colors.primary.light.hex }}"
+    },
+    "dark": {
+      "bg": "{{ colors.surface.dark.hex }}",
+      "fg": "{{ colors.on_surface.dark.hex }}",
+      "primary": "{{ colors.primary.dark.hex }}"
+    }
+  }
+}
