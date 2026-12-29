@@ -46,7 +46,10 @@ if [ -n "${FZF_DEFAULT_OPTS:-}" ]; then
         esac
         fzf_word=""
     }
-    while IFS= read -r -n1 -d '' fzf_char; do
+    fzf_remaining="$FZF_DEFAULT_OPTS"$'\n'
+    while [ -n "$fzf_remaining" ]; do
+        fzf_char="${fzf_remaining:0:1}"
+        fzf_remaining="${fzf_remaining:1}"
         case "$fzf_state" in
             normal)
                 case "$fzf_char" in
@@ -91,10 +94,10 @@ if [ -n "${FZF_DEFAULT_OPTS:-}" ]; then
                 fzf_state=$fzf_resume
                 ;;
         esac
-    done <<< "$FZF_DEFAULT_OPTS"
+    done
     fzf_flush
     unset -f fzf_flush
-    unset fzf_word fzf_char fzf_skip_next fzf_state fzf_resume
+    unset fzf_word fzf_char fzf_remaining fzf_skip_next fzf_state fzf_resume
 fi
 if [ -n "$fzf_base" ]; then
     export FZF_DEFAULT_OPTS="$fzf_base
