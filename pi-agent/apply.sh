@@ -2,6 +2,15 @@
 set -euo pipefail
 
 agent_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+case "$agent_dir" in
+    '~') agent_dir="$HOME" ;;
+    '~/'*) agent_dir="$HOME/${agent_dir#\~/}" ;;
+    /*) ;;
+    *) agent_dir="$HOME/$agent_dir" ;;
+esac
+
+mkdir -p "$agent_dir"
+agent_dir="$(cd -- "$agent_dir" && pwd -P)"
 
 if [ "${1:-}" = output ]; then
     printf '%s/themes/noctalia.json\n' "$agent_dir"
