@@ -1,0 +1,34 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a broadly useful addition to the Noctalia template catalog. Wait for a maintainer invitation before opening a pull request.
+        For one-off setups, publish your files in your own repository with [user template instructions](https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates).
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: Link the official app site and name the version or package you want to support.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Gap and demand
+      description: What is missing from existing templates or the app's own theming? Who else would use or test this?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Theme file and destination
+      description: What native theme file would Noctalia render, where would it go, and is any manual setup or reload needed?
+    validations:
+      required: true
+  - type: textarea
+    id: maintenance
+    attributes:
+      label: Maintenance
+      description: Who will test the template and keep it working as the app changes?
+    validations:
+      required: true

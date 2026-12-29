@@ -11,7 +11,12 @@ When the theme changes, Noctalia renders each enabled template with the new colo
 app's config, so your terminal, launcher, editor and browser follow along.
 
 This repo is the **community** template source. Merged templates are served from `https://api.noctalia.dev/templates`
-and show up in Settings -> Templates, where users enable the ones they want. **PRs are welcome.**
+and show up in Settings -> Templates, where users enable the ones they want.
+
+**The community catalog accepts fixes and compatibility updates to existing templates. New app support is by
+maintainer invitation only.** Use [Template Ideas](https://github.com/noctalia-dev/community-templates/discussions/categories/template-ideas)
+to propose an addition, or publish it yourself as a
+[Noctalia user template](https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates).
 
 ## Layout
 
@@ -145,9 +150,31 @@ folder, so the manifest you submit uses `{{ config_dir }}/apply.sh`.
 
 ## Submitting
 
-Open a PR against `main`. CI validates every manifest on each push: the catalog id matches the directory, the category is
-known, every `input_path` exists, every entry writes somewhere, hooks only reference files you ship, and every template
-has a non-empty `README.md` (exact filename).
+Open a PR against `main` for a scoped fix, an app compatibility update, or a setup documentation correction. If a
+change bundles a fix with optional behavior, submit the fix on its own. Extra styles, convenience hooks such as live
+reload, and one-off packaging setups do not qualify as fixes on their own.
+
+New catalog entries, new app or client support inside an existing template, and alternative themes for covered apps
+need an invitation. Propose them in
+[Template Ideas](https://github.com/noctalia-dev/community-templates/discussions/categories/template-ideas),
+not in a PR. Show demand beyond your own setup, explain what existing templates and the app's own theming do not
+cover, and say who will maintain it. New integrations must use native theme files and static output paths. They
+cannot add executable helpers, hooks, dynamic commands, privileged setup, browser extensions, native hosts, or
+app-specific runtime changes. Document any manual setup or reload instead.
+
+Maintainers consider at most one invitation or invited PR at a time. A discussion is not a place in a review queue.
+If invited, link the discussion and open a draft. Wait for a maintainer to apply `approved-new-template` before
+marking it ready. PRs that add a catalog ID without that label are closed without code review when ready, or on the
+daily sweep after at least 48 hours in draft from creation.
+
+To share a template outside the catalog, publish the source and a `[theme.templates.user.<id>]` setup snippet in
+your own repository. Users can save the source locally and add it to their Noctalia `config.toml` as a
+[user template](https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates). It will not be listed in the
+community catalog.
+
+CI validates every manifest on each push: the catalog ID matches the directory, the category is known, every
+`input_path` exists, every entry writes somewhere, hooks only reference files you ship, and every template has a
+non-empty `README.md` (exact filename).
 
 - **One app per PR.**
 - Include a `README.md` explaining what is themed, prerequisites, setup, generated config paths, and how changes take
@@ -163,6 +190,7 @@ Maintainers read hooks line by line before merging.
 
 ## Help
 
+- Report bugs in an existing community template in [Issues](https://github.com/noctalia-dev/community-templates/issues).
 - [Documentation](https://docs.noctalia.dev)
 - [Discord](https://discord.noctalia.dev)
 - Bugs in Noctalia itself, rather than in a template, belong in

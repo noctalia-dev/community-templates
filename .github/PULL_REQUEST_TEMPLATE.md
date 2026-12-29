@@ -1,11 +1,18 @@
-<!-- If this PR is not ready for review yet, please mark it as Draft. -->
+<!-- Open a PR directly for a fix or compatibility update to an existing template.
+     For a new template or expanded app support, start in Template Ideas and wait for a maintainer invitation:
+     https://github.com/noctalia-dev/community-templates/discussions/categories/template-ideas
+     If invited, open as a draft and wait for the approved-new-template label before marking ready.
+     Unapproved PRs that add a catalog ID are closed when ready, or on the daily sweep after at least 48 hours in draft from creation.
+     To share your work independently, use https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates
+     If your PR is not ready for review, keep it in Draft. -->
 
 ## Template
 
 - **App:** <!-- e.g. Fuzzel -->
 - **Template id (directory):** `<id>`
-- [ ] New template
-- [ ] Update to an existing template
+- [ ] New template or catalog expansion (maintainer invitation required)
+- [ ] Fix or compatibility update to an existing template
+- **Invitation discussion (new support only):** <!-- link to Template Ideas discussion -->
 
 ## What it themes
 
@@ -34,7 +41,7 @@ Screenshots are not required for nonvisual updates (for example, output paths, i
 
 ## Hooks
 
-<!-- Skip this section if the template has no pre_hook or post_hook. -->
+<!-- Skip this section if the template has no pre_hook, post_hook, or undo_hook. -->
 
 - **What the hook does:** <!-- e.g. rewrites `theme = "..."` in the app's config so it points at the rendered file -->
 - [ ] It is idempotent: running it twice does not duplicate lines or corrupt the config.
