@@ -25,3 +25,7 @@ tmux -L "$socket_name" source-file "$theme_file"
 tmux -L "$socket_name" set -g @noctalia_inactive_tabs_use_background on
 tmux -L "$socket_name" source-file "$theme_file"
 [[ "$(tmux -L "$socket_name" show-options -gv window-status-style)" == *bg=#222222* ]]
+
+# Without fill, tmux leaves stale status-line cells behind prompts (tmux/tmux#5567).
+[[ "$(tmux -L "$socket_name" show-options -gv message-style)" == *fill=#333333* ]]
+[[ "$(tmux -L "$socket_name" show-options -gv message-command-style)" == *fill=#333333* ]]
