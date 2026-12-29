@@ -1,0 +1,8 @@
+[catalog.speech-note]
+name = "Speech Note"
+category = "audio"
+
+[templates.speech-note]
+input_path = "speech-note.colors"
+output_path = "~/.var/app/net.mkiol.SpeechNote/config/kdeglobals"
+requires_path = "~/.var/app/net.mkiol.SpeechNote/config/kdeglobals"
