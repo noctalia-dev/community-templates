@@ -1,0 +1,31 @@
+[catalog.redot]
+name = "Redot Engine"
+category = "editor"
+
+[templates.redot_script_native]
+input_path = "noctalia.tet"
+output_path = "$XDG_CONFIG_HOME/redot/text_editor_themes/noctalia.tet"
+requires_path = "$XDG_CONFIG_HOME/redot"
+index = 0
+
+[templates.redot_editor_native]
+input_path = "editor.ini"
+output_path = "$XDG_CONFIG_HOME/redot/noctalia-editor.ini"
+requires_path = "$XDG_CONFIG_HOME/redot"
+index = 1
+post_hook = "python3 '{{ config_dir }}/apply.py'"
+hook_async = false
+
+[templates.redot_script_flatpak]
+input_path = "noctalia.tet"
+output_path = "~/.var/app/org.redotengine.Redot/config/redot/text_editor_themes/noctalia.tet"
+requires_path = "~/.var/app/org.redotengine.Redot"
+index = 0
+
+[templates.redot_editor_flatpak]
+input_path = "editor.ini"
+output_path = "~/.var/app/org.redotengine.Redot/config/redot/noctalia-editor.ini"
+requires_path = "~/.var/app/org.redotengine.Redot"
+index = 1
+post_hook = "python3 '{{ config_dir }}/apply.py'"
+hook_async = false
