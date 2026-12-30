@@ -1,0 +1,110 @@
+[ColorEffects:Disabled]
+Color=20,20,20
+ColorAmount=-0.5
+ColorEffect=0
+ContrastAmount=0.45
+ContrastEffect=1
+IntensityAmount=0.2
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=false
+Enable=false
+
+[Colors:Button]
+BackgroundAlternate={{ colors.surface_container_highest.default.rgb_csv }}
+BackgroundNormal={{ colors.surface_container_high.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_surface_variant.default.rgb_csv }}
+ForegroundLink={{ colors.primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_surface.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[Colors:Complementary]
+BackgroundAlternate={{ colors.surface_container_high.default.rgb_csv }}
+BackgroundNormal={{ colors.surface_container.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_surface_variant.default.rgb_csv }}
+ForegroundLink={{ colors.primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_surface.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[Colors:Selection]
+BackgroundAlternate={{ colors.primary_container.default.rgb_csv }}
+BackgroundNormal={{ colors.primary.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.on_primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_primary.default.rgb_csv }}
+ForegroundLink={{ colors.on_primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_primary.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[Colors:Tooltip]
+BackgroundAlternate={{ colors.surface_container_high.default.rgb_csv }}
+BackgroundNormal={{ colors.surface_container_highest.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_surface_variant.default.rgb_csv }}
+ForegroundLink={{ colors.primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_surface.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[Colors:View]
+BackgroundAlternate={{ colors.surface_container_low.default.rgb_csv }}
+BackgroundNormal={{ colors.surface.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_surface_variant.default.rgb_csv }}
+ForegroundLink={{ colors.primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_surface.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[Colors:Window]
+BackgroundAlternate={{ colors.surface_container_high.default.rgb_csv }}
+BackgroundNormal={{ colors.surface_container.default.rgb_csv }}
+DecorationFocus={{ colors.primary.default.rgb_csv }}
+DecorationHover={{ colors.primary.default.rgb_csv }}
+ForegroundActive={{ colors.primary.default.rgb_csv }}
+ForegroundInactive={{ colors.on_surface_variant.default.rgb_csv }}
+ForegroundLink={{ colors.primary.default.rgb_csv }}
+ForegroundNegative={{ colors.error.default.rgb_csv }}
+ForegroundNeutral={{ colors.tertiary.default.rgb_csv }}
+ForegroundNormal={{ colors.on_surface.default.rgb_csv }}
+ForegroundPositive={{ colors.terminal_normal_green.default.rgb_csv }}
+ForegroundVisited={{ colors.tertiary.default.rgb_csv }}
+
+[General]
+ColorScheme=Noctalia
+Name=Noctalia
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[WM]
+activeBackground={{ colors.surface_container.default.rgb_csv }}
+activeForeground={{ colors.on_surface.default.rgb_csv }}
+inactiveBackground={{ colors.surface.default.rgb_csv }}
+inactiveForeground={{ colors.on_surface_variant.default.rgb_csv }}
