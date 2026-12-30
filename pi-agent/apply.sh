@@ -1,7 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-config_file="$HOME/.pi/agent/settings.json"
+agent_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+case "$agent_dir" in
+    \~/*) agent_dir="$HOME/${agent_dir#\~/}" ;;
+esac
+if [[ "$agent_dir" != /* ]]; then
+    printf '%s\n' 'PI_CODING_AGENT_DIR must be an absolute path or start with ~/.' >&2
+    exit 1
+fi
+
+if [ "${1:-}" = output ]; then
+    printf '%s/themes/noctalia.json\n' "$agent_dir"
+    exit 0
+fi
+
+config_file="$agent_dir/settings.json"
 
 mkdir -p "$(dirname "$config_file")"
 
