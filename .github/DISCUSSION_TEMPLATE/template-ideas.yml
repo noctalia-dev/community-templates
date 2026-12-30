@@ -2,7 +2,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Propose a broadly useful addition to the Noctalia template catalog. Wait for a maintainer invitation before opening a pull request.
+        Anyone can suggest a broadly useful addition to the Noctalia template catalog here. This is a discussion, not a submission or a review queue.
+        Do not open a pull request for a new template or expanded app support unless a maintainer invites you.
         For one-off setups, publish your files in your own repository with [user template instructions](https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates).
   - type: input
     id: app

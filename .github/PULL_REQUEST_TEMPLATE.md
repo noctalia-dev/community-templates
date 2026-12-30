@@ -1,12 +1,12 @@
 <!-- Open a PR directly for a fix or compatibility update to an existing template.
-     For a new template or expanded app support, start in Template Ideas and wait for a maintainer invitation:
-     https://github.com/noctalia-dev/community-templates/discussions/categories/template-ideas
      If invited, open as a draft and wait for the approved-new-template label before marking ready.
      Unapproved PRs that add a catalog ID are closed when ready, or on the daily sweep after at least 48 hours in draft from creation.
      To share your work independently, use https://docs.noctalia.dev/noctalia/theming/app-theming/#user-templates
      If your PR is not ready for review, keep it in Draft. -->
 
 ## Template
+
+**New templates and expanded app support are invitation-only.** Anyone can suggest an addition in [Template Ideas](https://github.com/noctalia-dev/community-templates/discussions/categories/template-ideas), but do not open a PR, even as a draft, unless a maintainer invites you.
 
 - **App:** <!-- e.g. Fuzzel -->
 - **Template id (directory):** `<id>`
