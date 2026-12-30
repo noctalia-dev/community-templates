@@ -82,13 +82,21 @@ themes {
     }
     table_cell_unselected {
       base "{{colors.terminal_foreground.default.hex}}"
-      background "{{colors.terminal_normal_black.default.hex}}"
+      background "{{colors.terminal_background.default.hex}}"
       emphasis_0 "{{colors.primary.default.hex}}"
       emphasis_1 "{{colors.terminal_normal_cyan.default.hex}}"
       emphasis_2 "{{colors.terminal_normal_green.default.hex}}"
       emphasis_3 "{{colors.terminal_normal_magenta.default.hex}}"
     }
     table_cell_selected {
+      base "{{colors.terminal_selection_fg.default.hex}}"
+      background "{{colors.terminal_selection_bg.default.hex}}"
+      emphasis_0 "{{colors.primary.default.hex}}"
+      emphasis_1 "{{colors.terminal_normal_cyan.default.hex}}"
+      emphasis_2 "{{colors.terminal_normal_green.default.hex}}"
+      emphasis_3 "{{colors.terminal_normal_magenta.default.hex}}"
+    }
+    list_unselected {
       base "{{colors.terminal_foreground.default.hex}}"
       background "{{colors.terminal_background.default.hex}}"
       emphasis_0 "{{colors.primary.default.hex}}"
@@ -96,17 +104,9 @@ themes {
       emphasis_2 "{{colors.terminal_normal_green.default.hex}}"
       emphasis_3 "{{colors.terminal_normal_magenta.default.hex}}"
     }
-    list_unselected {
-      base "{{colors.terminal_normal_white.default.hex}}"
-      background "{{colors.terminal_normal_black.default.hex}}"
-      emphasis_0 "{{colors.primary.default.hex}}"
-      emphasis_1 "{{colors.terminal_normal_cyan.default.hex}}"
-      emphasis_2 "{{colors.terminal_normal_green.default.hex}}"
-      emphasis_3 "{{colors.terminal_normal_magenta.default.hex}}"
-    }
     list_selected {
-      base "{{colors.terminal_normal_white.default.hex}}"
-      background "{{colors.terminal_background.default.hex}}"
+      base "{{colors.terminal_selection_fg.default.hex}}"
+      background "{{colors.terminal_selection_bg.default.hex}}"
       emphasis_0 "{{colors.primary.default.hex}}"
       emphasis_1 "{{colors.terminal_normal_cyan.default.hex}}"
       emphasis_2 "{{colors.terminal_normal_green.default.hex}}"
