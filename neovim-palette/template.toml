@@ -1,0 +1,7 @@
+[catalog.neovim-palette]
+name = "neovim-palette"
+category = "editor"
+
+[templates.neovim-palette]
+input_path = "palette.lua"
+output_path = "$XDG_STATE_HOME/nvim/noctalia/palette.lua"
